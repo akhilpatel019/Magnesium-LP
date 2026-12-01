@@ -146,18 +146,99 @@
         "button_alignment": "center",
         "center_img": "shopify://shop_images/Frame_2147211439.png",
         "bg_type": "color",
-        "bg_color": "#F4F8F8",
+        "bg_color": "#f4f8f8",
         "bg_gradient": "",
         "padding_top_desktop": 100,
         "padding_bottom_desktop": 100,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
+    },
+    "nw_origin_accordion_MTdkiD": {
+      "type": "nw-origin-accordion",
+      "blocks": {
+        "nw_source_accordion_AFWdVc": {
+          "type": "nw-source-accordion",
+          "settings": {
+            "acc_icon": "shopify://shop_images/Frame_4.svg",
+            "title": "The Magnesium",
+            "acc_sub_title": "Fully chelated bisglycinate",
+            "acc_desc": "<p><strong>Magnesium Bisglycinate:</strong>&nbsp;magnesium bound to two molecules of glycine. Because it is absorbed through amino acid transport pathways rather than the mineral pathways that oxide and citrate rely on, it does not compete with other minerals for uptake and does not draw water into the bowel the way citrate does.</p><p><strong>Fully chelated</strong>&nbsp;means there is no unbound magnesium salt added to bulk out the weight. Many products described as glycinate are buffered with cheap magnesium oxide to raise the milligram figure, and the ratio is almost never disclosed. Ours has no oxide fraction.<br/><br/><strong>160mg&nbsp;elemental magnesium</strong>&nbsp;per 2-capsule serving.<br/><br/></p>"
+          }
+        },
+        "nw_source_accordion_jG9Bka": {
+          "type": "nw-source-accordion",
+          "settings": {
+            "acc_icon": "shopify://shop_images/Frame_47ce5f11-4720-44b1-b3d2-cb4fe37d94ca.svg",
+            "title": "The Glycine",
+            "acc_sub_title": "Not filler, an active carrier",
+            "acc_desc": "<p>Glycine&nbsp;is the smallest amino acid and an inhibitory neurotransmitter in its own right, meaning your body already uses it to quiet nerve signalling. It is the reason glycinate is the form associated with sleep while citrate is the form associated with the bathroom.<br/></p><p>In a fully chelated bisglycinate you are taking two calming compounds bound into one molecule, which is why the carrier matters as much as the mineral.<br/></p>"
+          }
+        },
+        "nw_source_accordion_7VWpF4": {
+          "type": "nw-source-accordion",
+          "settings": {
+            "acc_icon": "shopify://shop_images/Frame_1_327b0fba-e40f-455f-a954-18e42d48fe8f.svg",
+            "title": "The Source",
+            "acc_sub_title": "Dead Sea, named on the box",
+            "acc_desc": "<p><strong>The&nbsp;Dead Sea</strong>&nbsp;is the most mineral-dense body of water on earth, sitting at the lowest land elevation on the planet, and it has been a magnesium source for a very long time.</p><p>Most magnesium on the shelf is produced industrially from commodity feedstock and has no origin worth printing, which is why almost no label prints one. A named deposit is a sourcing claim that can actually be checked, rather than a mood.<br/><br/></p>"
+          }
+        },
+        "nw_source_accordion_HMAAbd": {
+          "type": "nw-source-accordion",
+          "settings": {
+            "acc_icon": "shopify://shop_images/Frame_2_0f1ee86b-48d7-48b7-81aa-027747f0f0dc.svg",
+            "title": "What's Not In It",
+            "acc_sub_title": "The short list is the point",
+            "acc_desc": "<p><strong>No magnesium oxide:</strong>&nbsp;the cheap salt most brands blend in to raise the milligram count without disclosing the ratio.</p><p><strong>No buffering agents:</strong>&nbsp;\"buffered\" on a panel means part of what you swallow barely absorbs.</p><p><strong>No fillers or binders</strong>:&nbsp;the other-ingredients line is short enough to read in one glance.<br/></p><p><strong>No proprietary blend:</strong>&nbsp;one ingredient, one dose, stated plainly.<br/><br/></p>"
+          }
+        },
+        "nw_source_accordion_QMmMAQ": {
+          "type": "nw-source-accordion",
+          "settings": {
+            "acc_icon": "shopify://shop_images/Frame_3_2667d469-6309-4bdf-8aaf-bb3bad7d50f6.svg",
+            "title": "The Testing",
+            "acc_sub_title": "Published, not promised",
+            "acc_desc": "<p>Every batch is run through an accredited third-party laboratory and tested for heavy metals: arsenic, cadmium, lead and mercury.</p><p><strong>\"Third-party tested\"</strong> is a sentence until you can open the document. A real certificate names the lab, cites a batch number, and prints the actual values. Ours is published on our site.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "nw_source_accordion_AFWdVc",
+        "nw_source_accordion_jG9Bka",
+        "nw_source_accordion_7VWpF4",
+        "nw_source_accordion_HMAAbd",
+        "nw_source_accordion_QMmMAQ"
+      ],
+      "name": "NW Origin Accordion",
+      "settings": {
+        "heading": "<p>What's&nbsp;actually&nbsp;in it?</p>",
+        "description": "",
+        "header_alignment": "center",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "show-hide-btn": true,
+        "button_text": "View the Certificate Analysis",
+        "button_link": "",
+        "button_type": "secondary",
+        "btn_icon": true,
+        "button_alignment": "left",
+        "Source_text": "Sourced from...",
+        "center_img": "shopify://shop_images/Image_Container.png",
+        "bg_type": "none",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top_desktop": 60,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
     }
   },
   "order": [
     "nw_hero_cVdc7t",
     "nw_benefits_R9GHBc",
-    "nw_split_content_LJ3Ubm"
+    "nw_split_content_LJ3Ubm",
+    "nw_origin_accordion_MTdkiD"
   ]
 }
