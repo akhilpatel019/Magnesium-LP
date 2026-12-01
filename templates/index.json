@@ -233,12 +233,144 @@
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 40
       }
+    },
+    "nw_review_tabs_dR3aVW": {
+      "type": "nw-review-tabs",
+      "blocks": {
+        "nw_review_tabs_d433xm": {
+          "type": "nw-review-tabs",
+          "settings": {
+            "title": "Sleep",
+            "rating_star": 5,
+            "review_title": "Surprisingly easy to addto my &nbsp;nightly routine.",
+            "review_desc": "<p>“No weird taste which is a big plus for me. It is one of those supplements I can stick with every day.”</p>",
+            "review_name": "&nbsp;Lauren M. - Verified Customer",
+            "rating_star_2": 5,
+            "review_title_2": "I skipped the melatonin and still slept great.&nbsp;",
+            "review_desc_2": "<p>“Id lie awake for an hour every night, but now falling asleep feels easier and much less frustrating.\"</p>",
+            "review_name_2": "Emma R. - Verified Customer&nbsp;",
+            "rating_star_3": 5,
+            "review_title_3": "I’m waking up feeling more refreshed nowadays.&nbsp;",
+            "review_desc_3": "<p>“I used to hit snooze repeatedly every morning, but lately I’m waking up feeling rested and ready to start.\"</p><p></p>",
+            "review_name_3": "Jason R. - Verified Customer&nbsp;"
+          }
+        },
+        "nw_review_tabs_cjVL7L": {
+          "type": "nw-review-tabs",
+          "settings": {
+            "title": "Recovery",
+            "rating_star": 5,
+            "review_title": "&nbsp;I feel less sore after my workouts lately.&nbsp;",
+            "review_desc": "<p>“My muscles feel less sore afterward, and I feel ready to get back into training sooner.\"</p>",
+            "review_name": "&nbsp;Emms M. - Verified Customer",
+            "rating_star_2": 5,
+            "review_title_2": "My body feels better between workouts lately.&nbsp;",
+            "review_desc_2": "<p>“I feel less worn out after training and bounce back more comfortably between workout days.\"</p>",
+            "review_name_2": "&nbsp;Niya R. - Verified Customer&nbsp;",
+            "rating_star_3": 5,
+            "review_title_3": "Less soreness makes staying active much easier.&nbsp;",
+            "review_desc_3": "<p>“My muscles don’t feel as tired the next day, making it easier to stay consistent.\"</p>",
+            "review_name_3": "Kira S. - Verified Customer&nbsp;"
+          }
+        },
+        "nw_review_tabs_EHBBha": {
+          "type": "nw-review-tabs",
+          "settings": {
+            "title": "Purity",
+            "rating_star": 5,
+            "review_title": "I love how clean the formula feels.&nbsp;",
+            "review_desc": "<p>“The ingredient list is simple and transparent, so I know exactly what I’m taking every day.\"</p>",
+            "review_name": "Lena V. - Verified Customer&nbsp;",
+            "rating_star_2": 5,
+            "review_title_2": "A simple formula without unnecessary ingredients.",
+            "review_desc_2": "<p>“I appreciate knowing what’s inside each capsule without a long list of confusing extras.\"</p>",
+            "review_name_2": "Mira J. - Verified Customer&nbsp;",
+            "rating_star_3": 5,
+            "review_title_3": "Finally, a magnesium formula I actually understand.&nbsp;",
+            "review_desc_3": "<p>“Everything is clearly explained, which makes me feel confident adding it to my daily routine.\"</p>",
+            "review_name_3": "Zara N. - Verified Customer&nbsp;"
+          }
+        },
+        "nw_review_tabs_pkPG6E": {
+          "type": "nw-review-tabs",
+          "settings": {
+            "title": "Value",
+            "rating_star": 5,
+            "review_title": "The quality makes it worth every dollar.&nbsp;",
+            "review_desc": "<p>“I take it every day, and the quality and daily cost make it feel worthwhile.”</p>",
+            "review_name": "&nbsp;Ayla P. - Verified Customer&nbsp;",
+            "rating_star_2": 5,
+            "review_title_2": "Great value for my everyday wellness routine.&nbsp;",
+            "review_desc_2": "<p>“The price feels reasonable for something I use consistently and genuinely enjoy having around.”</p>",
+            "review_name_2": "&nbsp;Nora K. - Verified Customer&nbsp;",
+            "rating_star_3": 5,
+            "review_title_3": "I’m really happy with what I’m getting.&nbsp;",
+            "review_desc_3": "<p>“The quality feels great for the price, especially when I’m using it every single day.\"</p>",
+            "review_name_3": "Rhea T. - Verified Customer"
+          }
+        },
+        "nw_review_tabs_WCzTHw": {
+          "type": "nw-review-tabs",
+          "settings": {
+            "title": "Tolerability",
+            "rating_star": 5,
+            "review_title": "It’s been incredibly gentle on my stomach.&nbsp;",
+            "review_desc": "<p>“I haven’t experienced any discomfort, and it has been easy to incorporate into my daily routine.\"</p>",
+            "review_name": "Maya C. - Verified Customer&nbsp;",
+            "rating_star_2": 5,
+            "review_title_2": "Easy to take and gentle every day.",
+            "review_desc_2": "<p>“It feels comfortable to take consistently, without making my routine complicated or inconvenient.\"</p>",
+            "review_name_2": "Iris D. - Verified Customer&nbsp;",
+            "rating_star_3": 5,
+            "review_title_3": "Surprisingly easy to add to my &nbsp;nightly routine.",
+            "review_desc_3": "<p>“I can take it daily without worrying about how it will affect my stomach.”</p>",
+            "review_name_3": "&nbsp;Lina B. - Verified Customer&nbsp;"
+          }
+        }
+      },
+      "block_order": [
+        "nw_review_tabs_d433xm",
+        "nw_review_tabs_cjVL7L",
+        "nw_review_tabs_EHBBha",
+        "nw_review_tabs_pkPG6E",
+        "nw_review_tabs_WCzTHw"
+      ],
+      "name": "NW Review Tabs",
+      "settings": {
+        "section_header_star_rating": 5,
+        "number_rating": 4.8,
+        "user_img_1": "shopify://shop_images/7f32a53d1a0fdbbe06bb3891a81ed0acc7e03b3a.webp",
+        "user_img_2": "shopify://shop_images/dc9736df9855ba969edc88843370d2d5bedb4320.webp",
+        "user_img_3": "shopify://shop_images/c93ed4f0be9d1e46014afa9eac5a27191588acea_0ff0019d-5d06-4a62-b3e7-d1f29bec90a5.webp",
+        "user_img_4": "shopify://shop_images/ea11a118b9c7dc21a19c80d170ce4ebd8b6da754.png",
+        "user_img_5": "shopify://shop_images/9836cd258214183a98986aec087cab042c12beda.png",
+        "user_img_6": "shopify://shop_images/d3a95ee7cf068e5913d1ad7c7aabc63e4a1d203a.webp",
+        "heading": "<p>Join 100,000+ others</p>",
+        "description": "<p>Find out why thousands of people end their day with BASED Dead Sea Magnesium.</p>",
+        "header_alignment": "center",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "show-hide-btn": false,
+        "button_text": "View the Certificate Analysis",
+        "button_link": "",
+        "button_type": "primary",
+        "btn_icon": true,
+        "button_alignment": "center",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
     "nw_hero_cVdc7t",
     "nw_benefits_R9GHBc",
     "nw_split_content_LJ3Ubm",
-    "nw_origin_accordion_MTdkiD"
+    "nw_origin_accordion_MTdkiD",
+    "nw_review_tabs_dR3aVW"
   ]
 }

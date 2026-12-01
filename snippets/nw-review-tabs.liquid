@@ -1,0 +1,100 @@
+{% comment %}
+  Renders the review tabs navigation and tab panels.
+  @param {object} blocks - section.blocks
+  @param {string} section_id - section.id
+{% endcomment %}
+
+{%- if blocks.size > 0 -%}
+  <div class="nw-review-tabs__container">
+    <div
+      class="nw-review-tabs__nav{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+      role="tablist"
+      aria-label="Customer reviews by category"
+      {% if settings.animations_reveal_on_scroll %}
+        data-cascade
+        style="--animation-order: 3;"
+      {% endif %}
+    >
+      {%- for block in blocks -%}
+        {%- assign is_active = forloop.first -%}
+        <button
+          type="button"
+          class="nw-review-tabs__tab{% if is_active %} is-active{% endif %}"
+          role="tab"
+          id="nw-tab-{{ section_id }}-{{ block.id }}"
+          aria-selected="{% if is_active %}true{% else %}false{% endif %}"
+          aria-controls="nw-panel-{{ section_id }}-{{ block.id }}"
+          data-tab-target="nw-panel-{{ section_id }}-{{ block.id }}"
+          {{ block.shopify_attributes }}
+        >
+          {{ block.settings.title | default: 'Tab' | escape }}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="nw-review-tabs__panels">
+      {%- for block in blocks -%}
+        {%- assign is_active = forloop.first -%}
+        <div
+          id="nw-panel-{{ section_id }}-{{ block.id }}"
+          class="nw-review-tabs__panel{% if is_active %} is-active{% endif %}"
+          role="tabpanel"
+          aria-labelledby="nw-tab-{{ section_id }}-{{ block.id }}"
+          {% unless is_active %}hidden{% endunless %}
+        >
+          <div class="nw-review-tabs__cards">
+            {%- for r in (1..3) -%}
+              {%- liquid
+                if r == 1
+                  assign r_stars = block.settings.rating_star
+                  assign r_title = block.settings.review_title
+                  assign r_desc = block.settings.review_desc
+                  assign r_name = block.settings.review_name
+                else
+                  assign star_key = 'rating_star_' | append: r
+                  assign title_key = 'review_title_' | append: r
+                  assign desc_key = 'review_desc_' | append: r
+                  assign name_key = 'review_name_' | append: r
+                  assign r_stars = block.settings[star_key]
+                  assign r_title = block.settings[title_key]
+                  assign r_desc = block.settings[desc_key]
+                  assign r_name = block.settings[name_key]
+                endif
+              -%}
+
+              {%- if r_title != blank or r_desc != blank or r_name != blank -%}
+                <article class="nw-review-tabs__card">
+                  <div class="nw-review-tabs__card-stars" aria-label="{{ r_stars }} out of 5 stars">
+                    {%- for s in (1..r_stars) -%}
+                      <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M6.592 0L8.504 4.288L13.184 4.992L9.888 8.2L10.728 12.864L6.592 10.648L2.456 12.864L3.296 8.2L0 4.992L4.68 4.288L6.592 0Z" fill="#D7A718"/>
+                      </svg>
+                    {%- endfor -%}
+                  </div>
+
+                  {%- if r_title != blank -%}
+                    <h3 class="nw-review-tabs__card-title">{{ r_title }}</h3>
+                  {%- endif -%}
+
+                  {%- if r_desc != blank -%}
+                    <div class="nw-review-tabs__card-desc">{{ r_desc }}</div>
+                  {%- endif -%}
+
+                  {%- if r_name != blank -%}
+                    <div class="nw-review-tabs__card-author">
+                      <svg class="nw-review-tabs__verified-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="8" cy="8" r="7" stroke="#1D7879" stroke-width="1.2"/>
+                        <path d="M5 8.2L7 10.2L11 6.2" stroke="#1D7879" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span>{{ r_name }}</span>
+                    </div>
+                  {%- endif -%}
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

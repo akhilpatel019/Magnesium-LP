@@ -1,0 +1,496 @@
+{% assign shell_selector = '.nw-review-tabs.section-' | append: section.id %}
+{% render 'nw-section-shell', selector: shell_selector %}
+
+<script src="{{ 'nw-review-tabs.js' | asset_url }}" defer="defer"></script>
+{{ 'nw-review-tabs.css' | asset_url | stylesheet_tag }}
+
+
+<div class="nw-review-tabs section-{{ section.id }}">
+  <div class="page-width">
+    <div class="nw-review-tabs__top{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <div class="nw-review-tabs__rating">
+        <div class="nw-review-tabs__stars" aria-label="{{ section.settings.section_header_star_rating }} out of 5 stars">
+          {%- for i in (1..section.settings.section_header_star_rating) -%}
+            <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6.592 0L8.504 4.288L13.184 4.992L9.888 8.2L10.728 12.864L6.592 10.648L2.456 12.864L3.296 8.2L0 4.992L4.68 4.288L6.592 0Z" fill="#D7A718"/>
+            </svg>
+          {%- endfor -%}
+        </div>
+        {%- if section.settings.number_rating != blank -%}
+          <span class="nw-review-tabs__rating-text">
+            <strong>{{ section.settings.number_rating }}/5</strong> stars
+          </span>
+        {%- endif -%}
+      </div>
+
+      {% render 'nw-section-header',
+        heading: section.settings.heading,
+        description: section.settings.description,
+        heading_color: section.settings.heading_color,
+        description_color: section.settings.description_color,
+        class: 'nw-review-tabs__header'
+      %}
+
+      <div class="nw-review-tabs__avatars">
+        {%- for i in (1..6) -%}
+          {%- assign avatar_key = 'user_img_' | append: i -%}
+          {%- assign avatar_img = section.settings[avatar_key] -%}
+          {%- if avatar_img != blank -%}
+            {%- assign avatar_alt = avatar_img.alt | default: 'Customer avatar' | escape -%}
+            {{
+              avatar_img
+              | image_url: width: 100
+              | image_tag:
+                class: 'nw-review-tabs__avatar',
+                loading: 'lazy',
+                alt: avatar_alt
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'nw-avatar-img-placholder.png' | asset_url }}"
+              alt="Customer avatar {{ i }}"
+              class="nw-review-tabs__avatar"
+              width="36"
+              height="36"
+              loading="lazy"
+            >
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {% render 'nw-review-tabs', blocks: section.blocks, section_id: section.id %}
+
+    {%- if section.settings['show-hide-btn'] -%}
+      <div
+        class="nw-review-tabs__cta{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        {% if settings.animations_reveal_on_scroll %}
+          data-cascade
+          style="--animation-order: 4;"
+        {% endif %}
+      >
+        {% render 'nw-button',
+          text: section.settings.button_text,
+          link: section.settings.button_link,
+          type: section.settings.button_type,
+          icon: section.settings.btn_icon,
+          align: section.settings.button_alignment
+        %}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+
+
+
+{% schema %}
+{
+  "name": "NW Review Tabs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "SECTION HEADER"
+    },
+    {
+      "type": "range",
+      "default": 5,
+      "id": "section_header_star_rating",
+      "label": "Rating (Out of 5)",
+      "max": 5,
+      "min": 1,
+      "step": 1
+    },
+    {
+      "type": "number",
+      "default": 4.8,
+      "id": "number_rating",
+      "label": "Rating In Numbers",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "type": "image_picker",
+      "id": "user_img_1",
+      "label": "Avatar 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "user_img_2",
+      "label": "Avatar 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "user_img_3",
+      "label": "Avatar 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "user_img_4",
+      "label": "Avatar 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "user_img_5",
+      "label": "Avatar 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "user_img_6",
+      "label": "Avatar 6"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Join 100,000+ others</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Find out why thousands of people end their day with BASED Dead Sea Magnesium.</p>"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "HEADER COLORS"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "CTA BUTTON"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show/Hide",
+      "default": false,
+      "id": "show-hide-btn"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "View the Certificate Analysis",
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "select",
+      "id": "button_type",
+      "label": "Button Type",
+      "default": "primary",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary"
+        }
+      ],
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "btn_icon",
+      "label": "Show Button Arrow Icon",
+      "default": true,
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+
+  
+
+    {
+      "type": "header",
+      "content": "BACKGROUND"
+    },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background Type",
+      "default": "color",
+      "options": [
+        {
+          "value": "none",
+          "label": "None (Transparent)"
+        },
+        {
+          "value": "color",
+          "label": "Solid Color"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F4F8F8",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background Gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Desktop Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Mobile Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "SECTION SPACING"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Desktop Top Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop Bottom Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Top Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nw-review-tabs",
+      "name": "Tab",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "header",
+          "content": "TAB CONTENT"
+        },
+        {
+          "type": "text",
+          "default": "Tab",
+          "id": "title",
+          "label": "Tab Title"
+        },
+        {
+          "type": "header",
+          "content": "REVIEW 1 CONTENT"
+        },
+        {
+          "type": "range",
+          "default": 5,
+          "id": "rating_star",
+          "label": "Rating (Out of 5)",
+          "max": 5,
+          "min": 1,
+          "step": 1
+        },
+        {
+          "type": "inline_richtext",
+          "id": "review_title",
+          "default": "Surprisingly easy to add to my  nightly routine.",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "default": "<p>Surprisingly easy to add to my  nightly routine.</p>",
+          "id": "review_desc",
+          "label": "Description"
+        },
+        {
+          "type": "inline_richtext",
+          "default": "Lauren M. - Verified Customer",
+          "id": "review_name",
+          "label": "Name"
+        },
+        {
+          "type": "header",
+          "content": "REVIEW 2 CONTENT"
+        },
+        {
+          "type": "range",
+          "default": 5,
+          "id": "rating_star_2",
+          "label": "Rating (Out of 5)",
+          "max": 5,
+          "min": 1,
+          "step": 1
+        },
+        {
+          "type": "inline_richtext",
+          "id": "review_title_2",
+          "default": "Surprisingly easy to add to my  nightly routine.",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "default": "<p>Surprisingly easy to add to my  nightly routine.</p>",
+          "id": "review_desc_2",
+          "label": "Description"
+        },
+        {
+          "type": "inline_richtext",
+          "default": "Lauren M. - Verified Customer",
+          "id": "review_name_2",
+          "label": "Name"
+        },
+        {
+          "type": "header",
+          "content": "REVIEW 3 CONTENT"
+        },
+        {
+          "type": "range",
+          "default": 5,
+          "id": "rating_star_3",
+          "label": "Rating (Out of 5)",
+          "max": 5,
+          "min": 1,
+          "step": 1
+        },
+        {
+          "type": "inline_richtext",
+          "id": "review_title_3",
+          "default": "Surprisingly easy to add to my  nightly routine.",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "default": "<p>Surprisingly easy to add to my  nightly routine.</p>",
+          "id": "review_desc_3",
+          "label": "Description"
+        },
+        {
+          "type": "inline_richtext",
+          "default": "Lauren M. - Verified Customer",
+          "id": "review_name_3",
+          "label": "Name"
+        }
+      ]
+    }
+  ],
+  "tag": "section",
+  "presets": [
+    {
+      "name": "NW Review Tabs",
+      "category": "NW SECTIONS",
+      "blocks": [
+        {
+            "type": "nw-review-tabs"
+        },
+        {
+            "type": "nw-review-tabs"
+        },
+        {
+            "type": "nw-review-tabs"
+        },
+        {
+            "type": "nw-review-tabs"
+        },
+        {
+            "type": "nw-review-tabs"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
