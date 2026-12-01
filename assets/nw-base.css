@@ -212,6 +212,10 @@ h3,
   color: var(--nw-black-color);
 }
 
+.nw-section-heading p {
+  margin: 0;
+}
+
 .nw-section-description {
   margin: 0;
   font-family: var(--nw-body-font);

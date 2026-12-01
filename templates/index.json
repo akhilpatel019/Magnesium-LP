@@ -9,76 +9,40 @@
  */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+    "nw_hero_cVdc7t": {
+      "type": "nw-hero",
+      "name": "NW Hero",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
-    },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
+        "hero-img-desktop": "shopify://shop_images/Product_Image_Container.png",
+        "user_img_1": "shopify://shop_images/d3a95ee7cf068e5913d1ad7c7aabc63e4a1d203a_1.webp",
+        "user_img_2": "shopify://shop_images/c93ed4f0be9d1e46014afa9eac5a27191588acea.webp",
+        "user_img_3": "shopify://shop_images/d4a902b6b25462828327259dc457c7d54c1869e1.webp",
+        "rating_star": 5,
+        "rating_text": "<p><strong>5/5</strong> stars <strong>|</strong> <strong>1,229+</strong> reviews <strong>|</strong> <strong>100,000+</strong></p><p>customers served</p>",
+        "heading": "<p>Sleep's hard.<br/>BASED makes it easy.</p>",
         "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "header_alignment": "center",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "purchased_text": "<strong>&nbsp;329+</strong> purchased in the last 24 hours&nbsp;",
+        "show-hide-btn": true,
+        "button_text": "Get 49% off + Free Delivery",
+        "button_link": "",
+        "button_type": "primary",
+        "btn_icon": true,
+        "button_alignment": "center",
+        "cta_text": "&nbsp;Try It Risk-Free for 30 Days&nbsp;",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "nw_hero_cVdc7t"
   ]
 }

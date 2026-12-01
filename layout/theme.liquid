@@ -86,6 +86,10 @@
     </script>
 
     
+      {% render 'nw-theme-all-style.liquid' %}
+       {% render 'nw-theme-style-root.liquid' %}
+
+    
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">

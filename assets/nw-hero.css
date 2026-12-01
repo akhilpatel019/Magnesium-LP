@@ -1,0 +1,266 @@
+.nw-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.nw-hero__media {
+  background-color: var(--nw-white-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nw-hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.nw-hero__img--desktop {
+  display: none;
+}
+
+.nw-hero__img--mobile {
+  display: block;
+}
+
+.nw-hero__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nw-hero__content--align-center {
+  align-items: center;
+  text-align: center;
+}
+
+.nw-hero__content--align-left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.nw-hero__content--align-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.nw-hero__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    max-width: 100%;
+}
+
+.nw-hero__avatars {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nw-hero__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--nw-white-color);
+  background-color: var(--nw-muted-teal-color);
+}
+
+.nw-hero__avatar + .nw-hero__avatar {
+  margin-left: -10px;
+}
+
+.nw-hero__rating-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nw-hero__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.nw-hero__stars svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.nw-hero__rating-text {
+  font-family: var(--nw-body-font);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--nw-black-color);
+}
+
+.nw-hero__rating-text p {
+  margin: 0;
+}
+
+.nw-hero__header.nw-section-header {
+  margin-bottom: 0;
+}
+
+.nw-hero__purchased-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 16px;
+    border-radius: 999px;
+    background-color: var(--nw-muted-teal-color);
+    color: var(--nw-black-color);
+    font-family: var(--nw-body-font);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.nw-hero__purchased-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--nw-black-color);
+  box-shadow: 0 0 0 0 rgba(29, 120, 121, 0.45);
+  animation: nw-hero-pulse 1.6s ease-out infinite;
+}
+
+@keyframes nw-hero-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(29, 120, 121, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(29, 120, 121, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 120, 121, 0);
+  }
+}
+
+.nw-hero__cta {
+  width: 100%;
+}
+
+.nw-hero__cta .nw-btn {
+  width: 100%;
+  padding: 16px 24px;
+}
+
+.nw-hero__cta-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--nw-body-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--nw-gray-800-color);
+}
+
+.nw-hero__cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.nw-hero__cta-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+  .nw-hero__rating {
+    margin-bottom: 16px;
+}
+
+.nw-hero__header.nw-section-header {
+    margin-bottom: 16px;
+}
+
+.nw-hero__cta {
+    margin: 14px 0;
+}
+
+.nw-hero__rating-text strong{
+  font-weight: 600;
+}
+
+/* Tablet */
+@media screen and (min-width: 750px) {
+  .nw-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .nw-hero__img--desktop {
+    display: block;
+  }
+
+  .nw-hero__img--mobile {
+    display: none;
+  }
+
+ .nw-hero__avatar {
+    width: 48px;
+    height: 48px;
+}
+
+ .nw-hero__rating-text {
+    font-size: 14px;
+}
+
+  .nw-hero__cta .nw-btn {
+    width: auto;
+    padding: 18px 48px;
+  }
+}
+
+/* Desktop */
+@media screen and (min-width: 1024px) {
+  .nw-hero__grid {
+    gap: 80px;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+
+  
+  .nw-hero__purchased-pill {
+    font-size: 12px;
+  }
+
+  .nw-hero__cta .nw-btn {
+    padding: 20px 80px;
+  }
+
+  .nw-hero__rating {
+    margin-bottom: 20px;
+}
+
+.nw-hero__header.nw-section-header {
+    margin-bottom: 20px;
+}
+
+.nw-hero__cta {
+    width: 100%;
+    margin: 16px 0;
+}
+
+.nw-hero .nw-section-heading{
+    font-size: 50px;
+}
+
+}

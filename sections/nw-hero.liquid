@@ -1,0 +1,498 @@
+{% assign shell_selector = '.nw-hero.section-' | append: section.id %}
+{% render 'nw-section-shell', selector: shell_selector %}
+
+{{ 'nw-hero.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign desktop_img = section.settings['hero-img-desktop']
+  assign mobile_img = section.settings['hero-img-mobile']
+  assign fallback_alt = section.settings.heading | strip_html | escape
+  assign desktop_alt = desktop_img.alt | default: fallback_alt | escape
+  assign mobile_alt = mobile_img.alt | default: fallback_alt | escape
+  assign align = section.settings.header_alignment | default: 'center'
+-%}
+
+<div class="nw-hero section-{{ section.id }}">
+  <div class="page-width">
+    <div class="nw-hero__grid">
+      <div
+        class="nw-hero__media{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        {% if settings.animations_reveal_on_scroll %}
+          data-cascade
+          style="--animation-order: 1;"
+        {% endif %}
+      >
+        {%- if desktop_img != blank and mobile_img != blank -%}
+          {{
+            desktop_img
+            | image_url: width: 1200
+            | image_tag:
+              class: 'nw-hero__img nw-hero__img--desktop',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '400, 600, 800, 1000, 1200',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              alt: desktop_alt
+          }}
+          {{
+            mobile_img
+            | image_url: width: 900
+            | image_tag:
+              class: 'nw-hero__img nw-hero__img--mobile',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '360, 540, 750, 900',
+              sizes: '100vw',
+              alt: mobile_alt
+          }}
+        {%- elsif desktop_img != blank -%}
+          {{
+            desktop_img
+            | image_url: width: 1200
+            | image_tag:
+              class: 'nw-hero__img',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '360, 540, 750, 1000, 1200',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              alt: desktop_alt
+          }}
+        {%- elsif mobile_img != blank -%}
+          {{
+            mobile_img
+            | image_url: width: 1200
+            | image_tag:
+              class: 'nw-hero__img',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '360, 540, 750, 1000, 1200',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              alt: mobile_alt
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'nw-banner-placeholder.webp' | asset_url }}"
+            alt="{{ section.settings.heading | strip_html | escape }}"
+            class="nw-hero__img"
+            width="900"
+            height="720"
+            loading="eager"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="nw-hero__content nw-hero__content--align-{{ align }}">
+        <div
+          class="nw-hero__rating{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+            style="--animation-order: 1;"
+          {% endif %}
+        >
+          <div class="nw-hero__avatars">
+            {%- for i in (1..3) -%}
+              {%- assign avatar_key = 'user_img_' | append: i -%}
+              {%- assign avatar_img = section.settings[avatar_key] -%}
+              {%- if avatar_img != blank -%}
+                {%- assign avatar_alt = avatar_img.alt | default: 'Customer avatar' | escape -%}
+                {{
+                  avatar_img
+                  | image_url: width: 120
+                  | image_tag:
+                    class: 'nw-hero__avatar',
+                    loading: 'eager',
+                    alt: avatar_alt
+                }}
+              {%- else -%}
+                <img
+                  src="{{ 'nw-avatar-img-placholder.png' | asset_url }}"
+                  alt="Customer avatar {{ i }}"
+                  class="nw-hero__avatar"
+                  width="42"
+                  height="42"
+                  loading="eager"
+                >
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          <div class="nw-hero__rating-info">
+            <div class="nw-hero__stars" aria-label="{{ section.settings.rating_star }} out of 5 stars">
+              {%- for i in (1..section.settings.rating_star) -%}
+                <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6.592 0L8.504 4.288L13.184 4.992L9.888 8.2L10.728 12.864L6.592 10.648L2.456 12.864L3.296 8.2L0 4.992L4.68 4.288L6.592 0Z" fill="#D7A718"/>
+                </svg>
+              {%- endfor -%}
+            </div>
+            {%- if section.settings.rating_text != blank -%}
+              <div class="nw-hero__rating-text">
+                {{ section.settings.rating_text }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- capture header_class -%}nw-hero__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}{%- endcapture -%}
+        {% render 'nw-section-header',
+          heading: section.settings.heading,
+          description: section.settings.description,
+          align: section.settings.header_alignment,
+          heading_color: section.settings.heading_color,
+          description_color: section.settings.description_color,
+          class: header_class
+        %}
+
+        {%- if section.settings.purchased_text != blank -%}
+          <div
+            class="nw-hero__purchased-pill{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+              style="--animation-order: 3;"
+            {% endif %}
+          >
+            <span class="nw-hero__purchased-dot" aria-hidden="true"></span>
+            <span>{{ section.settings.purchased_text }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings['show-hide-btn'] -%}
+          <div
+            class="nw-hero__cta{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+              style="--animation-order: 4;"
+            {% endif %}
+          >
+            {% render 'nw-button',
+              text: section.settings.button_text,
+              link: section.settings.button_link,
+              type: section.settings.button_type,
+              icon: section.settings.btn_icon,
+              align: section.settings.button_alignment
+            %}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.cta_text != blank -%}
+          <div
+            class="nw-hero__cta-text{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+              style="--animation-order: 5;"
+            {% endif %}
+          >
+            <span class="nw-hero__cta-icon" aria-hidden="true">
+              {{ 'guarantee.svg.svg' | inline_asset_content }}
+            </span>
+            <span>{{ section.settings.cta_text }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{%  schema  %} 
+{
+    "name": "NW Hero",
+    "settings": [
+        {
+            "type": "header",
+            "content": "HERO IMAGE"
+        },
+        {
+            "type": "image_picker",
+            "id": "hero-img-desktop",
+            "label": "Image(Desktop)"
+        },
+        {
+            "type": "image_picker",
+            "id": "hero-img-mobile",
+            "label": "Image(Mobile)"
+        },
+        {
+            "type": "header",
+            "content": "RATING CONTENT"
+        },
+        {
+            "type": "image_picker",
+            "id": "user_img_1",
+            "label": "Avatar 1"
+        },
+          {
+            "type": "image_picker",
+            "id": "user_img_2",
+            "label": "Avatar 2"
+        },
+          {
+            "type": "image_picker",
+            "id": "user_img_3",
+            "label": "Avatar 3"
+        },
+        {
+            "type": "range",
+            "default": 5,
+            "id": "rating_star",
+            "label": "Rating(Out of 5)",
+            "max": 5,
+            "min": 1,
+            "step": 1
+        },
+        {
+            "type": "richtext",
+            "id": "rating_text",
+            "default": "<p>5/5 stars | 1,229+ reviews | 100,000+customers served</p>",
+            "label": "Review Text"
+        },
+       {
+      "type": "header",
+      "content": "SECTION HEADER"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Sleep's hard. BASED makes it easy.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Collection Description....</p>"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+      {
+      "type": "header",
+      "content": "HEADER COLORS"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#000000"
+    },
+    {
+        "type": "header",
+        "content": "PURCHASED TEXT"
+        },
+        {
+            "type": "inline_richtext",
+            "id": "purchased_text",
+            "label": "Text"
+        },
+  
+     {
+        "type": "header",
+        "content": "CTA BUTTON"
+    },
+    {
+        "type": "checkbox",
+        "label": "Show/Hide",
+        "default": true,
+        "id": "show-hide-btn"
+    },
+   {
+  "type": "text",
+  "id": "button_text",
+  "label": "Button Label",
+  "default": "Get 49% off + Free Delivery",
+  "visible_if": "{{ section.settings.show-hide-btn == true }}"
+},
+{
+  "type": "url",
+  "id": "button_link",
+  "label": "Button Link",
+  "visible_if": "{{ section.settings.show-hide-btn == true }}"
+},
+{
+  "type": "select",
+  "id": "button_type",
+  "label": "Button Type",
+  "default": "primary",
+  "options": [
+    {
+      "label": "Primary",
+      "value": "primary"
+    },
+    {
+      "label": "Secondary",
+      "value": "secondary"
+    }
+  ],
+  "visible_if": "{{ section.settings.show-hide-btn == true }}"
+},
+{
+      "type": "checkbox",
+      "id": "btn_icon",
+      "label": "Show Button Arrow Icon",
+      "default": true,
+       "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+
+    {
+        "type": "header",
+        "content": "CTA TEXT"
+    },
+    {
+        "type": "inline_richtext",
+        "id": "cta_text",
+        "default": "329+ purchased in the last 24 hours",
+        "label": "Text"
+    },
+
+   {
+      "type": "header",
+      "content": "BACKGROUND"
+    },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background Type",
+      "default": "color",
+      "options": [
+        {
+          "value": "none",
+          "label": "None (Transparent)"
+        },
+        {
+          "value": "color",
+          "label": "Solid Color"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F4F8F8",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background Gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Desktop Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Mobile Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "SECTION SPACING"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Desktop Top Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop Bottom Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Top Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+    ],
+    "blocks": [],
+    "tag": "section",
+    "presets": [
+        {
+            "name": "NW Hero",
+            "category": "NW SECTIONS"
+        }
+    ]
+}
+{% endschema %} 
