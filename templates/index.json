@@ -40,9 +40,77 @@
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 40
       }
+    },
+    "nw_benefits_R9GHBc": {
+      "type": "nw-benefits",
+      "blocks": {
+        "nw_benefit_block_TXQikn": {
+          "type": "nw-benefit-block",
+          "settings": {
+            "title": "Sleep & Calm",
+            "description": "<p>Magnesium bound to glycine, an amino acid your body already uses to quiet nerve signalling. Two calming compounds in one molecule, gentle enough to take every night.</p>",
+            "tags": "Bisglycinate · Glycine"
+          }
+        },
+        "nw_benefit_block_L8nNzJ": {
+          "type": "nw-benefit-block",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_1.svg",
+            "title": "Muscle & Recovery",
+            "description": "<p>Relaxation is an active process, not the absence of contraction. Magnesium is what muscle fibres use to let go, which is why cramps and twitching ease as stores refill.</p>",
+            "tags": "Cramps · Night Twitching"
+          }
+        },
+        "nw_benefit_block_P7LxeL": {
+          "type": "nw-benefit-block",
+          "settings": {
+            "icon": "shopify://shop_images/Frame.svg",
+            "title": "Energy & Focus",
+            "description": "<p>Magnesium bound to glycine, an amino acid your body already uses to support energy production and mental clarity. Two supportive compounds in one molecule, gentle enough for daily use.</p>",
+            "tags": "Energy Production · Mental Clarity"
+          }
+        },
+        "nw_benefit_block_nWzLtn": {
+          "type": "nw-benefit-block",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_2.svg",
+            "title": "Stress Response",
+            "description": "<p>Magnesium has a stabilising role in the nervous system. That is the &nbsp;mechanism behind the clenched &nbsp;jaw easing and the shoulders finally dropping.</p>",
+            "tags": "Nervous System · Tension"
+          }
+        }
+      },
+      "block_order": [
+        "nw_benefit_block_TXQikn",
+        "nw_benefit_block_L8nNzJ",
+        "nw_benefit_block_P7LxeL",
+        "nw_benefit_block_nWzLtn"
+      ],
+      "name": "NW Benefits",
+      "settings": {
+        "heading": "<p>Dead Sea &nbsp;Magnesium Glycinate</p>",
+        "description": "<p>One mineral, fully chelated. We obsess over what goes in, and what stays out.</p>",
+        "header_alignment": "center",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "show-hide-btn": true,
+        "button_text": "View Supplements Facts",
+        "button_link": "",
+        "button_type": "secondary",
+        "btn_icon": true,
+        "button_alignment": "center",
+        "bg_type": "none",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top_desktop": 60,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
     }
   },
   "order": [
-    "nw_hero_cVdc7t"
+    "nw_hero_cVdc7t",
+    "nw_benefits_R9GHBc"
   ]
 }

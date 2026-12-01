@@ -166,6 +166,9 @@ h3,
         line-height: 22px;
         letter-spacing: 0%;
     }
+
+  
+   
 }
 
 
@@ -179,8 +182,7 @@ h3,
 .nw-section-header {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 28px;
+    gap: 8px;
     width: 100%;
 }
 
@@ -204,8 +206,8 @@ h3,
   font-family: var(--nw-heading-fonts);
   font-weight: 700;
   font-style: normal;
-  font-size: 28px;
-  line-height: 36px;
+  font-size: 26px;
+  line-height: 110%;
   letter-spacing: 0;
   text-align: inherit;
   text-transform: uppercase;
@@ -239,8 +241,7 @@ h3,
 
 @media screen and (min-width: 750px) {
   .nw-section-header {
-    gap: 16px;
-    margin-bottom: 40px;
+    gap: 8px;
   }
 
   .nw-section-heading {
