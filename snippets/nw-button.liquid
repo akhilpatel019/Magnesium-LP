@@ -1,0 +1,51 @@
+{% doc %}
+  Renders a primary or secondary button.
+
+  {% render 'nw-button',
+  text: section.settings.button_text,
+  link: section.settings.button_link,
+  type: section.settings.button_type,
+  icon: section.settings.btn_icon,
+  align: section.settings.button_alignment
+%}
+{% enddoc %}
+
+{% liquid
+  assign btn_type = type | default: 'primary'
+  assign btn_text = text
+  assign btn_link = link
+  assign btn_icon = icon
+  assign btn_align = align
+%}
+
+{% if btn_text != blank %}
+  {% if btn_align != blank %}
+    <div class="nw-btn-wrapper nw-btn-wrapper--{{ btn_align }}">
+  {% endif %}
+
+  <a href="{{ btn_link | default: '#' }}"
+     class="nw-btn {% if btn_type == 'secondary' %}nw-btn-secondary{% else %}nw-btn-primary{% endif %}">
+
+    <span>{{ btn_text | escape }}</span>
+
+    {% if btn_icon %}
+      <span class="nw-btn__icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_1_161)">
+            <path d="M7.99907 0.173706L6.67202 1.50076L11.9238 6.76194H0.469666V8.64429H11.9238L6.67202 13.9055L7.99907 15.2326L15.5285 7.70312L7.99907 0.173706Z" fill="currentColor"/>
+          </g>
+          <defs>
+            <clipPath id="clip0_1_161">
+              <rect width="16" height="16" fill="white"/>
+            </clipPath>
+          </defs>
+        </svg>
+      </span>
+    {% endif %}
+
+  </a>
+
+  {% if btn_align != blank %}
+    </div>
+  {% endif %}
+{% endif %}

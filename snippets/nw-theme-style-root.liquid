@@ -1,0 +1,102 @@
+{% style %}
+
+  :root  {
+    --nw-white-color: #FFFFFF;
+    --nw-black-color: #000000;
+    --nw-bg-color: #F4F8F8;
+
+    --nw-primary-color: #1D7879;
+    --nw-aqua-color: #89D8D9;
+    --nw-muted-teal-color: #D5E4E4;
+
+    --nw-red-color: #E73434;
+    --nw-gold-color: #D7A718;
+    --nw-light-green-color: #AEF0A8;
+
+    --nw-gray-100-color: #E3E3E3;
+    --nw-gray-200-color: #E1E1E1;
+    --nw-gray-500-color: #757575;
+    --nw-gray-600-color: #555555;
+    --nw-gray-700-color: #4E4E4E;
+    --nw-gray-800-color: #444444;
+    --nw-gray-900-color: #212121;
+
+
+     /* ===========================
+     Reusable Color Variables
+  =========================== */
+
+  --white-color: var(--nw-white-color);
+  --black-color: var(--nw-black-color);
+  --primary-color: var(--nw-primary-color);
+  --aqua-color: var(--nw-aqua-color);
+  --muted-teal-color: var(--nw-muted-teal-color);
+  --red-color: var(--nw-red-color);
+  --gold-color: var(--nw-gold-color);
+  --light-green-color: var(--nw-light-green-color);
+  --gray-100-color: var(--nw-gray-100-color);
+  --gray-200-color: var(--nw-gray-200-color);
+  --gray-300-color: var(--nw-gray-300-color);
+  --gray-400-color: var(--nw-gray-400-color);
+  --gray-500-color: var(--nw-gray-500-color);
+  --gray-600-color: var(--nw-gray-600-color);
+  --gray-700-color: var(--nw-gray-700-color);
+  --gray-800-color: var(--nw-gray-800-color);
+  --gray-900-color: var(--nw-gray-900-color);
+
+
+
+
+  /* 
+  =====================================
+  font-families 
+==========================================
+  =*/
+  
+--nw-body-font: "Poppins", sans-serif;
+--nw-heading-fonts: "Cochin", serif;
+
+  }
+
+  /* ===========================
+     font-face
+  =========================== */
+
+  /* Cochin */
+  @font-face {
+    font-family: 'Cochin';
+    src: url('{{ "Cochin Regular.otf" | asset_url }}') format('opentype'),
+         url('{{ "Cochin Roman.ttf" | asset_url }}') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Cochin';
+    src: url('{{ "Cochin Italic.otf" | asset_url }}') format('opentype'),
+         url('{{ "Cochin RomanItalic.ttf" | asset_url }}') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Cochin';
+    src: url('{{ "Cochin Bold.otf" | asset_url }}') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Cochin';
+    src: url('{{ "Cochin Bold Italic.otf" | asset_url }}') format('opentype'),
+         url('{{ "Cochin BoldItalic.ttf" | asset_url }}') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+  }
+
+
+{% endstyle %}
