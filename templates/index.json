@@ -364,6 +364,31 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
+    },
+    "nw_image_with_text_LjiqjQ": {
+      "type": "nw-image-with-text",
+      "name": "NW Image with Text",
+      "settings": {
+        "heading": "<p>Tested for those who test themselves.</p>",
+        "description": "<p>We set the bar for quality. From sourcing and chelation through to manufacturing and batch testing, every capsule is backed by protocols designed to make the label claim checkable rather than trusted.</p><p>Every batch is tested by an accredited third-party lab for heavy metals, &nbsp;and the certificate is published in full.<br/></p>",
+        "header_alignment": "left",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "show-hide-btn": true,
+        "button_text": "Our Certificate of Analysis",
+        "button_link": "",
+        "button_type": "secondary",
+        "btn_icon": true,
+        "button_alignment": "left",
+        "center_img": "shopify://shop_images/Product_Image.png",
+        "bg_type": "none",
+        "bg_color": "#FFFFFF",
+        "bg_gradient": "",
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
@@ -371,6 +396,7 @@
     "nw_benefits_R9GHBc",
     "nw_split_content_LJ3Ubm",
     "nw_origin_accordion_MTdkiD",
-    "nw_review_tabs_dR3aVW"
+    "nw_review_tabs_dR3aVW",
+    "nw_image_with_text_LjiqjQ"
   ]
 }

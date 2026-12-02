@@ -152,7 +152,7 @@
                     aria-hidden="{% if is_first %}false{% else %}true{% endif %}"
                   >
                     <div class="nw-origin-accordion__panel-inner">
-                      <div class="nw-origin-accordion__desc">{{ block.settings.acc_desc }}</div>
+                      <div class="nw-origin-accordion__desc rte">{{ block.settings.acc_desc }}</div>
                     </div>
                   </div>
                 {%- endif -%}
@@ -206,7 +206,7 @@
       "type": "richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "<p>What's actually in it?</p>"
+      "default": "<p>What's actually in it?</p>"
     },
     {
       "type": "richtext",
