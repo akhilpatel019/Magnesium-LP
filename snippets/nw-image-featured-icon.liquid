@@ -11,16 +11,16 @@
 <div class="nw-faq__featured-item" {{ block.shopify_attributes }}>
   <div class="nw-faq__featured-icon">
     {%- if icon_img != blank -%}
-      {{
-        icon_img
-        | image_url: width: 120
-        | image_tag:
-          class: 'nw-faq__featured-icon-img',
-          loading: 'lazy',
-          widths: '60, 120',
-          sizes: '48px',
-          alt: icon_title | escape
-      }}
+      <img
+        src="{{ icon_img | image_url: width: 120 }}"
+        srcset="{{ icon_img | image_url: width: 60 }} 60w, {{ icon_img | image_url: width: 120 }} 120w"
+        sizes="48px"
+        alt="{{ icon_title | escape }}"
+        class="nw-faq__featured-icon-img"
+        width="{{ icon_img.width }}"
+        height="{{ icon_img.height }}"
+        loading="lazy"
+      >
     {%- else -%}
       <img
         src="{{ 'nw-ferured-placeholder.svg' | asset_url }}"

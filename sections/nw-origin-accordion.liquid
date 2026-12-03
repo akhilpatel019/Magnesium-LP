@@ -30,48 +30,45 @@
 
         <div class="nw-origin-accordion__media">
           {%- if desktop_img != blank and mobile_img != blank -%}
-            {{
-              desktop_img
-              | image_url: width: 1200
-              | image_tag:
-                class: 'nw-origin-accordion__img nw-origin-accordion__img--desktop',
-                loading: 'lazy',
-                widths: '400, 600, 800, 1000, 1200',
-                sizes: '(min-width: 750px) 44vw, 100vw',
-                alt: desktop_alt
-            }}
-            {{
-              mobile_img
-              | image_url: width: 900
-              | image_tag:
-                class: 'nw-origin-accordion__img nw-origin-accordion__img--mobile',
-                loading: 'lazy',
-                widths: '360, 540, 750, 900',
-                sizes: '100vw',
-                alt: mobile_alt
-            }}
+            <picture style="display: contents;">
+              <source
+                media="(min-width: 750px)"
+                srcset="{{ desktop_img | image_url: width: 400 }} 400w, {{ desktop_img | image_url: width: 600 }} 600w, {{ desktop_img | image_url: width: 800 }} 800w, {{ desktop_img | image_url: width: 1000 }} 1000w, {{ desktop_img | image_url: width: 1200 }} 1200w"
+                sizes="(min-width: 750px) 44vw, 100vw"
+              >
+              <img
+                src="{{ mobile_img | image_url: width: 900 }}"
+                srcset="{{ mobile_img | image_url: width: 360 }} 360w, {{ mobile_img | image_url: width: 540 }} 540w, {{ mobile_img | image_url: width: 750 }} 750w, {{ mobile_img | image_url: width: 900 }} 900w"
+                sizes="100vw"
+                alt="{{ mobile_alt }}"
+                class="nw-origin-accordion__img"
+                width="{{ mobile_img.width }}"
+                height="{{ mobile_img.height }}"
+                loading="lazy"
+              >
+            </picture>
           {%- elsif desktop_img != blank -%}
-            {{
-              desktop_img
-              | image_url: width: 1200
-              | image_tag:
-                class: 'nw-origin-accordion__img',
-                loading: 'lazy',
-                widths: '360, 540, 750, 1000, 1200',
-                sizes: '(min-width: 750px) 44vw, 100vw',
-                alt: desktop_alt
-            }}
+            <img
+              src="{{ desktop_img | image_url: width: 1200 }}"
+              srcset="{{ desktop_img | image_url: width: 360 }} 360w, {{ desktop_img | image_url: width: 540 }} 540w, {{ desktop_img | image_url: width: 750 }} 750w, {{ desktop_img | image_url: width: 1000 }} 1000w, {{ desktop_img | image_url: width: 1200 }} 1200w"
+              sizes="(min-width: 750px) 44vw, 100vw"
+              alt="{{ desktop_alt }}"
+              class="nw-origin-accordion__img"
+              width="{{ desktop_img.width }}"
+              height="{{ desktop_img.height }}"
+              loading="lazy"
+            >
           {%- elsif mobile_img != blank -%}
-            {{
-              mobile_img
-              | image_url: width: 1200
-              | image_tag:
-                class: 'nw-origin-accordion__img',
-                loading: 'lazy',
-                widths: '360, 540, 750, 1000, 1200',
-                sizes: '(min-width: 750px) 44vw, 100vw',
-                alt: mobile_alt
-            }}
+            <img
+              src="{{ mobile_img | image_url: width: 1200 }}"
+              srcset="{{ mobile_img | image_url: width: 360 }} 360w, {{ mobile_img | image_url: width: 540 }} 540w, {{ mobile_img | image_url: width: 750 }} 750w, {{ mobile_img | image_url: width: 1000 }} 1000w, {{ mobile_img | image_url: width: 1200 }} 1200w"
+              sizes="(min-width: 750px) 44vw, 100vw"
+              alt="{{ mobile_alt }}"
+              class="nw-origin-accordion__img"
+              width="{{ mobile_img.width }}"
+              height="{{ mobile_img.height }}"
+              loading="lazy"
+            >
           {%- else -%}
             <img
               src="{{ 'nw-banner-placeholder.webp' | asset_url }}"
@@ -116,14 +113,14 @@
                   <span class="nw-origin-accordion__icon-wrap">
                     {%- if block.settings.acc_icon != blank -%}
                       {%- assign icon_alt = block.settings.acc_icon.alt | default: block.settings.title | strip_html | escape -%}
-                      {{
-                        block.settings.acc_icon
-                        | image_url: width: 100
-                        | image_tag:
-                          class: 'nw-origin-accordion__icon-img',
-                          loading: 'lazy',
-                          alt: icon_alt
-                      }}
+                      <img
+                        src="{{ block.settings.acc_icon | image_url: width: 100 }}"
+                        alt="{{ icon_alt }}"
+                        class="nw-origin-accordion__icon-img"
+                        width="{{ block.settings.acc_icon.width }}"
+                        height="{{ block.settings.acc_icon.height }}"
+                        loading="lazy"
+                      >
                     {%- else -%}
                       <span class="nw-origin-accordion__icon-svg" aria-hidden="true">
                         {{ 'nw-accordion-iocn-placeholder.svg' | inline_asset_content }}
@@ -444,7 +441,6 @@
         {
             "type": "nw-source-accordion",
              "name": "Accordion",
-             "limit": 5,
              "settings": [
                 {
                     "type": "header",

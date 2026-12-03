@@ -59,16 +59,16 @@
               >
                 <div class="nw-compare__product-img-wrap">
                   {%- if col_icon != blank -%}
-                    {{
-                      col_icon
-                      | image_url: width: 160
-                      | image_tag:
-                        class: 'nw-compare__product-img',
-                        loading: 'lazy',
-                        widths: '80, 120, 160',
-                        sizes: '60px',
-                        alt: col_title | escape
-                    }}
+                    <img
+                      src="{{ col_icon | image_url: width: 160 }}"
+                      srcset="{{ col_icon | image_url: width: 80 }} 80w, {{ col_icon | image_url: width: 120 }} 120w, {{ col_icon | image_url: width: 160 }} 160w"
+                      sizes="60px"
+                      alt="{{ col_title | escape }}"
+                      class="nw-compare__product-img"
+                      width="{{ col_icon.width }}"
+                      height="{{ col_icon.height }}"
+                      loading="lazy"
+                    >
                   {%- else -%}
                     <img
                       src="{{ 'nw-compare-product.png' | asset_url }}"

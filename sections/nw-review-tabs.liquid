@@ -37,14 +37,14 @@
           {%- assign avatar_img = section.settings[avatar_key] -%}
           {%- if avatar_img != blank -%}
             {%- assign avatar_alt = avatar_img.alt | default: 'Customer avatar' | escape -%}
-            {{
-              avatar_img
-              | image_url: width: 100
-              | image_tag:
-                class: 'nw-review-tabs__avatar',
-                loading: 'lazy',
-                alt: avatar_alt
-            }}
+            <img
+              src="{{ avatar_img | image_url: width: 100 }}"
+              alt="{{ avatar_alt }}"
+              class="nw-review-tabs__avatar"
+              width="{{ avatar_img.width }}"
+              height="{{ avatar_img.height }}"
+              loading="lazy"
+            >
           {%- else -%}
             <img
               src="{{ 'nw-avatar-img-placholder.png' | asset_url }}"
@@ -360,7 +360,6 @@
     {
       "type": "nw-review-tabs",
       "name": "Tab",
-      "limit": 5,
       "settings": [
         {
           "type": "header",

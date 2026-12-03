@@ -39,14 +39,14 @@
             <div class="nw-benefit__icon-wrap">
               {%- if block.settings.icon != blank -%}
                 {%- assign icon_alt = block.settings.icon.alt | default: block.settings.title | escape -%}
-                {{
-                  block.settings.icon
-                  | image_url: width: 120
-                  | image_tag:
-                    class: 'nw-benefit__icon-img',
-                    loading: 'lazy',
-                    alt: icon_alt
-                }}
+                <img
+                  src="{{ block.settings.icon | image_url: width: 120 }}"
+                  alt="{{ icon_alt }}"
+                  class="nw-benefit__icon-img"
+                  width="{{ block.settings.icon.width }}"
+                  height="{{ block.settings.icon.height }}"
+                  loading="lazy"
+                >
               {%- else -%}
                 <span class="nw-benefit__icon-svg" aria-hidden="true">
                   {{ 'nw-benefit-icon-paceholder.svg' | inline_asset_content }}
@@ -99,48 +99,45 @@
           {% endif %}
         >
           {%- if center_desktop != blank and center_mobile != blank -%}
-            {{
-              center_desktop
-              | image_url: width: 900
-              | image_tag:
-                class: 'nw-benefit__img nw-benefit__img--desktop',
-                loading: 'lazy',
-                widths: '360, 540, 750, 900',
-                sizes: '(min-width: 1024px) 34vw, 80vw',
-                alt: center_desktop_alt
-            }}
-            {{
-              center_mobile
-              | image_url: width: 750
-              | image_tag:
-                class: 'nw-benefit__img nw-benefit__img--mobile',
-                loading: 'lazy',
-                widths: '320, 480, 640, 750',
-                sizes: '80vw',
-                alt: center_mobile_alt
-            }}
+            <picture style="display: contents;">
+              <source
+                media="(min-width: 750px)"
+                srcset="{{ center_desktop | image_url: width: 360 }} 360w, {{ center_desktop | image_url: width: 540 }} 540w, {{ center_desktop | image_url: width: 750 }} 750w, {{ center_desktop | image_url: width: 900 }} 900w"
+                sizes="(min-width: 1024px) 34vw, 80vw"
+              >
+              <img
+                src="{{ center_mobile | image_url: width: 750 }}"
+                srcset="{{ center_mobile | image_url: width: 320 }} 320w, {{ center_mobile | image_url: width: 480 }} 480w, {{ center_mobile | image_url: width: 640 }} 640w, {{ center_mobile | image_url: width: 750 }} 750w"
+                sizes="80vw"
+                alt="{{ center_mobile_alt }}"
+                class="nw-benefit__img"
+                width="{{ center_mobile.width }}"
+                height="{{ center_mobile.height }}"
+                loading="lazy"
+              >
+            </picture>
           {%- elsif center_desktop != blank -%}
-            {{
-              center_desktop
-              | image_url: width: 900
-              | image_tag:
-                class: 'nw-benefit__img',
-                loading: 'lazy',
-                widths: '320, 480, 750, 900',
-                sizes: '(min-width: 1024px) 34vw, 80vw',
-                alt: center_desktop_alt
-            }}
+            <img
+              src="{{ center_desktop | image_url: width: 900 }}"
+              srcset="{{ center_desktop | image_url: width: 320 }} 320w, {{ center_desktop | image_url: width: 480 }} 480w, {{ center_desktop | image_url: width: 750 }} 750w, {{ center_desktop | image_url: width: 900 }} 900w"
+              sizes="(min-width: 1024px) 34vw, 80vw"
+              alt="{{ center_desktop_alt }}"
+              class="nw-benefit__img"
+              width="{{ center_desktop.width }}"
+              height="{{ center_desktop.height }}"
+              loading="lazy"
+            >
           {%- elsif center_mobile != blank -%}
-            {{
-              center_mobile
-              | image_url: width: 900
-              | image_tag:
-                class: 'nw-benefit__img',
-                loading: 'lazy',
-                widths: '320, 480, 750, 900',
-                sizes: '(min-width: 1024px) 34vw, 80vw',
-                alt: center_mobile_alt
-            }}
+            <img
+              src="{{ center_mobile | image_url: width: 900 }}"
+              srcset="{{ center_mobile | image_url: width: 320 }} 320w, {{ center_mobile | image_url: width: 480 }} 480w, {{ center_mobile | image_url: width: 750 }} 750w, {{ center_mobile | image_url: width: 900 }} 900w"
+              sizes="(min-width: 1024px) 34vw, 80vw"
+              alt="{{ center_mobile_alt }}"
+              class="nw-benefit__img"
+              width="{{ center_mobile.width }}"
+              height="{{ center_mobile.height }}"
+              loading="lazy"
+            >
           {%- else -%}
             <img
               src="{{ 'nw-pilles-placeholder.png' | asset_url }}"
@@ -185,14 +182,14 @@
             <div class="nw-benefit__icon-wrap">
               {%- if block.settings.icon != blank -%}
                 {%- assign icon_alt = block.settings.icon.alt | default: block.settings.title | escape -%}
-                {{
-                  block.settings.icon
-                  | image_url: width: 120
-                  | image_tag:
-                    class: 'nw-benefit__icon-img',
-                    loading: 'lazy',
-                    alt: icon_alt
-                }}
+                <img
+                  src="{{ block.settings.icon | image_url: width: 120 }}"
+                  alt="{{ icon_alt }}"
+                  class="nw-benefit__icon-img"
+                  width="{{ block.settings.icon.width }}"
+                  height="{{ block.settings.icon.height }}"
+                  loading="lazy"
+                >
               {%- else -%}
                 <span class="nw-benefit__icon-svg" aria-hidden="true">
                   {{ 'nw-benefit-icon-paceholder.svg' | inline_asset_content }}
@@ -486,7 +483,6 @@
       {
         "type": "nw-benefit-block",
         "name": "Benefit",
-        "limit": 4,
         "settings": [
           {
             "type": "image_picker",
