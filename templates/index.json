@@ -530,6 +530,67 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
+    },
+    "nw_review_card_C86mPT": {
+      "type": "nw-review-card",
+      "blocks": {
+        "nw_review_card_44Q4m7": {
+          "type": "nw-review-card",
+          "settings": {
+            "review_image_desktop": "shopify://shop_images/Reviewer_Image_Container.webp",
+            "review_rating": 5,
+            "title": "My sleep routine is completely different now.",
+            "review_description": "<p>“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been taking it every night.”</p>",
+            "customer-name": "&nbsp;Oliver M. - Verified Customer&nbsp;"
+          }
+        },
+        "nw_review_card_hyUbXi": {
+          "type": "nw-review-card",
+          "settings": {
+            "review_image_desktop": "shopify://shop_images/Reviewer_Image_Container_1.webp",
+            "review_rating": 5,
+            "title": "Finally found a magnesium that suits me.&nbsp;",
+            "review_description": "<p>“Most magnesium I’ve tried before was hard to take consistently. This one feels &nbsp;very much gentler.”</p>",
+            "customer-name": "&nbsp;Erin M. - Verified Customer&nbsp;"
+          }
+        },
+        "nw_review_card_WyyhHc": {
+          "type": "nw-review-card",
+          "settings": {
+            "review_image_desktop": "shopify://shop_images/Reviewer_Image_Container_2.webp",
+            "review_rating": 5,
+            "title": "This Replaced Three Different Bottles for me",
+            "review_description": "<p>“I was taking magnesium with a few other &nbsp;supplements. Now I’ve got one less &nbsp;bottle to remember every day.”</p>",
+            "customer-name": "&nbsp;Dylan S. - Verified Customer&nbsp;"
+          }
+        }
+      },
+      "block_order": [
+        "nw_review_card_44Q4m7",
+        "nw_review_card_hyUbXi",
+        "nw_review_card_WyyhHc"
+      ],
+      "name": "NW Review Card",
+      "settings": {
+        "heading": "",
+        "description": "",
+        "header_alignment": "left",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "show-hide-btn": false,
+        "button_text": "Our Certificate of Analysis",
+        "button_link": "",
+        "button_type": "secondary",
+        "btn_icon": true,
+        "button_alignment": "left",
+        "bg_type": "none",
+        "bg_color": "#FFFFFF",
+        "bg_gradient": "",
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
@@ -539,6 +600,7 @@
     "nw_origin_accordion_MTdkiD",
     "nw_review_tabs_dR3aVW",
     "nw_image_with_text_LjiqjQ",
-    "nw_compare_VDFiJp"
+    "nw_compare_VDFiJp",
+    "nw_review_card_C86mPT"
   ]
 }
