@@ -1,0 +1,39 @@
+{% comment %}
+  Renders a featured icon + title overlay item for NW FAQ.
+  @param {object} block - Section block object
+{% endcomment %}
+
+{%- liquid
+  assign icon_img = block.settings.img_icon
+  assign icon_title = block.settings.title
+-%}
+
+<div class="nw-faq__featured-item" {{ block.shopify_attributes }}>
+  <div class="nw-faq__featured-icon">
+    {%- if icon_img != blank -%}
+      {{
+        icon_img
+        | image_url: width: 120
+        | image_tag:
+          class: 'nw-faq__featured-icon-img',
+          loading: 'lazy',
+          widths: '60, 120',
+          sizes: '48px',
+          alt: icon_title | escape
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'nw-ferured-placeholder.svg' | asset_url }}"
+        alt="{{ icon_title | escape }}"
+        class="nw-faq__featured-icon-img"
+        width="22"
+        height="22"
+        loading="lazy"
+      >
+    {%- endif -%}
+  </div>
+
+  {%- if icon_title != blank -%}
+    <span class="nw-faq__featured-title">{{ icon_title | escape }}</span>
+  {%- endif -%}
+</div>

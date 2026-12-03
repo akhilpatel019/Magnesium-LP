@@ -1,0 +1,58 @@
+{% comment %}
+  Renders a single FAQ accordion item for NW FAQ.
+  @param {object} block - Section block object
+  @param {number} index - 1-based FAQ item index
+  @param {string} section_id - Section ID for unique aria-controls
+{% endcomment %}
+
+{%- liquid
+  assign is_open = false
+  if index == 1
+    assign is_open = true
+  endif
+  assign panel_id = 'nw-faq-panel-' | append: section_id | append: '-' | append: block.id
+-%}
+
+<div
+  class="nw-faq__item{% if is_open %} is-open{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  <button
+    type="button"
+    class="nw-faq__trigger"
+    aria-expanded="{% if is_open %}true{% else %}false{% endif %}"
+    aria-controls="{{ panel_id }}"
+  >
+    <span class="nw-faq__question">{{ block.settings.title }}</span>
+    <span class="nw-faq__icon" aria-hidden="true">
+      <img
+        src="{{ 'nw-faq-plus.svg' | asset_url }}"
+        alt=""
+        class="nw-faq__icon-svg nw-faq__icon-svg--plus"
+        width="16"
+        height="16"
+        loading="lazy"
+      >
+      <img
+        src="{{ 'nw-faq-minus.svg' | asset_url }}"
+        alt=""
+        class="nw-faq__icon-svg nw-faq__icon-svg--minus"
+        width="16"
+        height="16"
+        loading="lazy"
+      >
+    </span>
+  </button>
+
+  <div
+    id="{{ panel_id }}"
+    class="nw-faq__panel{% if is_open %} is-open{% endif %}"
+    aria-hidden="{% if is_open %}false{% else %}true{% endif %}"
+  >
+    <div class="nw-faq__panel-inner">
+      <div class="nw-faq__answer rte">
+        {{ block.settings.faq_ans }}
+      </div>
+    </div>
+  </div>
+</div>

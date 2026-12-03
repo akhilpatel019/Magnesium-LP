@@ -1,0 +1,461 @@
+{% assign shell_selector = '.nw-faq.section-' | append: section.id %}
+{% render 'nw-section-shell', selector: shell_selector %}
+
+<script src="{{ 'nw-faq.js' | asset_url }}" defer="defer"></script>
+{{ 'nw-faq.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign desktop_img = section.settings.center_img
+  assign mobile_img = section.settings.center_img_mobile
+  assign fallback_alt = section.settings.heading | strip_html | escape
+  assign desktop_alt = desktop_img.alt | default: fallback_alt | escape
+  assign mobile_alt = mobile_img.alt | default: fallback_alt | escape
+
+  assign featured_blocks = section.blocks | where: 'type', 'nw-image-featured-icon'
+  assign faq_blocks = section.blocks | where: 'type', 'nw-faq-items'
+-%}
+
+<div class="nw-faq section-{{ section.id }}">
+  <div class="page-width">
+    <div class="nw-faq__grid">
+      <div
+        class="nw-faq__media-col{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        {% if settings.animations_reveal_on_scroll %}
+          data-cascade
+          style="--animation-order: 1;"
+        {% endif %}
+      >
+        <div class="nw-faq__media">
+          {%- if desktop_img != blank and mobile_img != blank -%}
+            {{
+              desktop_img
+              | image_url: width: 1200
+              | image_tag:
+                class: 'nw-faq__img nw-faq__img--desktop',
+                loading: 'lazy',
+                widths: '400, 600, 800, 1000, 1200',
+                sizes: '(min-width: 990px) 44vw, 100vw',
+                alt: desktop_alt
+            }}
+            {{
+              mobile_img
+              | image_url: width: 900
+              | image_tag:
+                class: 'nw-faq__img nw-faq__img--mobile',
+                loading: 'lazy',
+                widths: '360, 540, 750, 900',
+                sizes: '100vw',
+                alt: mobile_alt
+            }}
+          {%- elsif desktop_img != blank -%}
+            {{
+              desktop_img
+              | image_url: width: 1200
+              | image_tag:
+                class: 'nw-faq__img',
+                loading: 'lazy',
+                widths: '360, 540, 750, 1000, 1200',
+                sizes: '(min-width: 990px) 44vw, 100vw',
+                alt: desktop_alt
+            }}
+          {%- elsif mobile_img != blank -%}
+            {{
+              mobile_img
+              | image_url: width: 1200
+              | image_tag:
+                class: 'nw-faq__img',
+                loading: 'lazy',
+                widths: '360, 540, 750, 1000, 1200',
+                sizes: '(min-width: 990px) 44vw, 100vw',
+                alt: mobile_alt
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'nw-pacholder-img-2-Photoroom.png' | asset_url }}"
+              alt="{{ fallback_alt }}"
+              class="nw-faq__img"
+              width="900"
+              height="900"
+              loading="lazy"
+            >
+          {%- endif -%}
+
+          <div class="nw-faq__overlay" aria-hidden="true"></div>
+
+          {%- if featured_blocks.size > 0 -%}
+            <div class="nw-faq__featured-grid">
+              {%- for block in featured_blocks -%}
+                {% render 'nw-image-featured-icon', block: block %}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="nw-faq__content-col">
+        {%- capture header_class -%}nw-faq__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}{%- endcapture -%}
+        {% render 'nw-section-header',
+          heading: section.settings.heading,
+          description: section.settings.description,
+          align: section.settings.header_alignment,
+          heading_color: section.settings.heading_color,
+          description_color: section.settings.description_color,
+          class: header_class
+        %}
+
+        {%- if faq_blocks.size > 0 -%}
+          <div class="nw-faq__list">
+            {%- for block in faq_blocks -%}
+              {% render 'nw-faq-items',
+                block: block,
+                index: forloop.index,
+                section_id: section.id
+              %}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings['show-hide-btn'] -%}
+          <div class="nw-faq__cta">
+            {% render 'nw-button',
+              text: section.settings.button_text,
+              link: section.settings.button_link,
+              type: section.settings.button_type,
+              icon: section.settings.btn_icon,
+              align: section.settings.button_alignment
+            %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{%  schema  %} 
+{
+    "name": "NW FAQ",
+    "settings": [
+       {
+      "type": "header",
+      "content": "SECTION HEADER"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Our FAQs</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>We set the bar for quality. From sourcing and chelation through to manufacturing and batch testing, every capsule is backed by protocols designed to make the label claim checkable rather than trusted.</p>"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "HEADER COLORS"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "CTA BUTTON"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show/Hide",
+      "default": true,
+      "id": "show-hide-btn"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "Sleeping Badly? Try BASED tonight",
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "select",
+      "id": "button_type",
+      "label": "Button Type",
+      "default": "primary",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary"
+        }
+      ],
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "btn_icon",
+      "label": "Show Button Arrow Icon",
+      "default": true,
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+
+    {
+      "type": "header",
+      "content": "IMAGE"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_img",
+      "label": "Image(Desktop)"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "center_img_mobile",
+      "label": "Image(Mobile)"
+    },
+     {
+      "type": "header",
+      "content": "BACKGROUND"
+    },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background Type",
+      "default": "color",
+      "options": [
+        {
+          "value": "none",
+          "label": "None (Transparent)"
+        },
+        {
+          "value": "color",
+          "label": "Solid Color"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F4F8F8",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background Gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Desktop Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Mobile Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "SECTION SPACING"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Desktop Top Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop Bottom Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Top Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+    ],
+    "blocks": [
+        {
+            "type": "nw-image-featured-icon",
+             "name": "Featured-Icon",
+             "limit": 4,
+             "settings": [
+                {
+                    "type": "header",
+                    "content": "ICON AND TITLE"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "img_icon",
+                    "label": "Icon",
+                    "info": "Use an SVG icon or a transparent PNG for a cleaner look."
+                },
+                {
+                    "type": "text",
+                    "default": "Energy & Focus",
+                    "id": "title",
+                    "label": "Title"
+                }
+             ]
+        },
+        {
+            "type": "nw-faq-items",
+            "name": "FAQ",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "FAQ QUESTION AND ANSWERS"
+                },
+                {
+                    "type": "inline_richtext",
+                    "id": "title",
+                    "default": "When will I feel something?",
+                    "label": "Question"
+                },
+                {
+                    "type": "richtext",
+                    "default": "<p>Most people notice the first shift within the first week, usually in how easily they settle at night. The calming effect of glycine can be noticeable early, while magnesium’s effects tend to build more gradually. A clearer difference is often reported by 2–4 weeks as magnesium stores replenish. Individual responses vary, and magnesium won’t fix underlying issues like sleep apnea.</p>",
+                    "id": "faq_ans",
+                    "label": "Answer"
+                }
+            ]
+        }
+    ],
+    "tag": "section",
+    "presets": [
+        {
+            "name": "NW FAQ",
+            "category": "NW SECTIONS",
+            "blocks": [
+                {
+                    "type": "nw-image-featured-icon"
+                },
+                 {
+                    "type": "nw-image-featured-icon"
+                }
+                ,
+                 {
+                    "type": "nw-image-featured-icon"
+                },
+                 {
+                    "type": "nw-image-featured-icon"
+                },
+                {
+                    "type": "nw-faq-items"
+                },
+                {
+                    "type": "nw-faq-items"
+                },
+                {
+                    "type": "nw-faq-items"
+                },
+                {
+                    "type": "nw-faq-items"
+                },
+                {
+                    "type": "nw-faq-items"
+                },
+                {
+                    "type": "nw-faq-items"
+                }
+
+            ]
+        }
+    ]
+}
+{% endschema %}

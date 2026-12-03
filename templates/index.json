@@ -584,12 +584,120 @@
         "btn_icon": true,
         "button_alignment": "left",
         "bg_type": "none",
-        "bg_color": "#FFFFFF",
+        "bg_color": "#ffffff",
         "bg_gradient": "",
         "padding_top_desktop": 100,
         "padding_bottom_desktop": 100,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
+      }
+    },
+    "nw_faq_tBtpNg": {
+      "type": "nw-faq",
+      "blocks": {
+        "nw_image_featured_icon_Prg8Vf": {
+          "type": "nw-image-featured-icon",
+          "settings": {
+            "title": "Energy & Focus"
+          }
+        },
+        "nw_image_featured_icon_nM6bpL": {
+          "type": "nw-image-featured-icon",
+          "settings": {
+            "img_icon": "shopify://shop_images/Frame_04c480d6-0662-4fba-91f8-41167d997e76.svg",
+            "title": "Heart & Circulation"
+          }
+        },
+        "nw_image_featured_icon_6NEgPN": {
+          "type": "nw-image-featured-icon",
+          "settings": {
+            "img_icon": "shopify://shop_images/Frame_1_ca729c42-23eb-4bfc-be3d-86ac9b9f85f1.svg",
+            "title": "Muscle & Mobility"
+          }
+        },
+        "nw_image_featured_icon_p7WqLn": {
+          "type": "nw-image-featured-icon",
+          "settings": {
+            "img_icon": "shopify://shop_images/Frame_2_2551879a-e060-4fb6-8d85-d00bd3475866.svg",
+            "title": "Bone & Joint Health"
+          }
+        },
+        "nw_faq_items_FE8RWD": {
+          "type": "nw-faq-items",
+          "settings": {
+            "title": "When will I feel something?",
+            "faq_ans": "<p>Most people notice the first shift <strong>within the first week</strong>, usually in how easily they settle &nbsp;at night. The calming effect of glycine can be noticeable early, while magnesium’s &nbsp;effects tend to build more gradually.</p><p>&nbsp;A clearer difference is often reported by <strong>2–4 weeks</strong> as magnesium stores replenish. &nbsp;Individual responses vary, and magnesium won’t fix underlying issues like sleep apnea.<br/><br/></p>"
+          }
+        },
+        "nw_faq_items_P9rYTr": {
+          "type": "nw-faq-items",
+          "settings": {
+            "title": "&nbsp;What does fully chelated actually mean?",
+            "faq_ans": "<p>Every magnesium ion in the serving is bound to glycine, with no unbound magnesium &nbsp;salt added to bulk out the weight. Your small intestine absorbs the chelate through &nbsp;amino acid transport pathways rather than the mineral pathways that oxide &nbsp;and citrate rely on.</p>"
+          }
+        },
+        "nw_faq_items_bai9gt": {
+          "type": "nw-faq-items",
+          "settings": {
+            "title": "I already take magnesium glycinate. Is this different?&nbsp;",
+            "faq_ans": "<p>Check your panel for the word&nbsp;buffered, or for magnesium oxide anywhere in the ingredients. If either appears, you are taking a blend and the chelate share is &nbsp;undisclosed. If your current product is genuinely fully chelated, you are already doing &nbsp;the main thing right, and the remaining differences are source and whether the &nbsp;batch certificate is published.</p>"
+          }
+        },
+        "nw_faq_items_YabMBM": {
+          "type": "nw-faq-items",
+          "settings": {
+            "title": "Is it third-party tested?&nbsp;",
+            "faq_ans": "<p>Yes. Every batch is tested by an accredited third-party laboratory for heavy metals &nbsp;including arsenic, cadmium, lead and mercury, and the certificate of analysis is &nbsp;published in full rather than summarised.</p>"
+          }
+        },
+        "nw_faq_items_LcjGk7": {
+          "type": "nw-faq-items",
+          "settings": {
+            "title": "How long does shipping take?&nbsp;",
+            "faq_ans": "<p>Orders typically arrive in 3 to 5 days within the US. Free shipping on orders over $100. &nbsp;You will get tracking updates at packing and dispatch.</p>"
+          }
+        },
+        "nw_faq_items_EwtR7H": {
+          "type": "nw-faq-items",
+          "settings": {
+            "title": "Why subscribe?",
+            "faq_ans": "<p>Magnesium repletion is cumulative, so the greatest benefit comes from consistent &nbsp;long-term use. Subscribing saves 10%, adds free gifts from month 2, and can be &nbsp;delayed, paused or cancelled anytime.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "nw_image_featured_icon_Prg8Vf",
+        "nw_image_featured_icon_nM6bpL",
+        "nw_image_featured_icon_6NEgPN",
+        "nw_image_featured_icon_p7WqLn",
+        "nw_faq_items_FE8RWD",
+        "nw_faq_items_P9rYTr",
+        "nw_faq_items_bai9gt",
+        "nw_faq_items_YabMBM",
+        "nw_faq_items_LcjGk7",
+        "nw_faq_items_EwtR7H"
+      ],
+      "name": "NW FAQ",
+      "settings": {
+        "heading": "<p>Our FAQs</p>",
+        "description": "",
+        "header_alignment": "left",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "show-hide-btn": true,
+        "button_text": "Sleeping Badly? Try BASED tonight",
+        "button_link": "",
+        "button_type": "primary",
+        "btn_icon": true,
+        "button_alignment": "left",
+        "center_img": "shopify://shop_images/Product_image_17a7d7a1-3574-4845-97e3-4d3d8e8e790a.png",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top_desktop": 60,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
       }
     }
   },
@@ -601,6 +709,7 @@
     "nw_review_tabs_dR3aVW",
     "nw_image_with_text_LjiqjQ",
     "nw_compare_VDFiJp",
-    "nw_review_card_C86mPT"
+    "nw_review_card_C86mPT",
+    "nw_faq_tBtpNg"
   ]
 }
