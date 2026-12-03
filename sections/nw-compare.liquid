@@ -1,0 +1,694 @@
+{% assign shell_selector = '.nw-compare.section-' | append: section.id %}
+{% render 'nw-section-shell', selector: shell_selector %}
+
+{{ 'nw-compare.css' | asset_url | stylesheet_tag }}
+
+
+<div class="nw-compare section-{{ section.id }}">
+  <div class="page-width">
+    <div class="nw-compare__layout">
+      <div class="nw-compare__intro">
+        {%- capture header_class -%}nw-compare__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}{%- endcapture -%}
+        {% render 'nw-section-header',
+          heading: section.settings.heading,
+          description: section.settings.description,
+          align: section.settings.header_alignment,
+          heading_color: section.settings.heading_color,
+          description_color: section.settings.description_color,
+          class: header_class
+        %}
+
+        {%- if section.settings['show-hide-btn'] -%}
+          <div class="nw-compare__cta">
+            {% render 'nw-button',
+              text: section.settings.button_text,
+              link: section.settings.button_link,
+              type: section.settings.button_type,
+              icon: section.settings.btn_icon,
+              align: section.settings.button_alignment
+            %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="nw-compare__table-wrap">
+        <div class="nw-compare__table" role="table" aria-label="{{ section.settings.heading | strip_html | escape }}">
+          <div class="nw-compare__row nw-compare__row--header" role="row">
+            <div class="nw-compare__cell nw-compare__cell--feature" role="columnheader">
+              <span aria-hidden="true">&nbsp;</span>
+            </div>
+            {%- for col_idx in (1..3) -%}
+              {%- liquid
+                if col_idx == 1
+                  assign col_icon = section.settings['row-1-icon']
+                  assign col_title = section.settings['row-1-title']
+                  assign is_featured = true
+                elsif col_idx == 2
+                  assign col_icon = section.settings['row-2-icon']
+                  assign col_title = section.settings['row-2-title']
+                  assign is_featured = false
+                else
+                  assign col_icon = section.settings['row-3-icon']
+                  assign col_title = section.settings['row-3-title']
+                  assign is_featured = false
+                endif
+              -%}
+              <div
+                class="nw-compare__cell nw-compare__cell--product{% if is_featured %} nw-compare__cell--featured{% endif %}"
+                role="columnheader"
+              >
+                <div class="nw-compare__product-img-wrap">
+                  {%- if col_icon != blank -%}
+                    {{
+                      col_icon
+                      | image_url: width: 160
+                      | image_tag:
+                        class: 'nw-compare__product-img',
+                        loading: 'lazy',
+                        widths: '80, 120, 160',
+                        sizes: '60px',
+                        alt: col_title | escape
+                    }}
+                  {%- else -%}
+                    <img
+                      src="{{ 'nw-compare-product.png' | asset_url }}"
+                      alt="{{ col_title | escape }}"
+                      class="nw-compare__product-img"
+                      width="60"
+                      height="60"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                </div>
+                {%- if col_title != blank -%}
+                  <div class="nw-compare__product-title">{{ col_title | escape }}</div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- for block in section.blocks -%}
+            <div
+              class="nw-compare__row{% if forloop.last %} nw-compare__row--last{% endif %}"
+              role="row"
+              {{ block.shopify_attributes }}
+            >
+              <div class="nw-compare__cell nw-compare__cell--feature" role="rowheader">
+                {{ block.settings['title'] | escape }}
+              </div>
+
+              {%- for col_idx in (1..3) -%}
+                {%- liquid
+                  if col_idx == 1
+                    assign cell_type = block.settings.cell_1_type
+                    assign cell_text = block.settings.cell_1_text
+                    assign cell_stars = block.settings.cell_1_stars | default: 5
+                    assign cell_red = false
+                    assign is_featured = true
+                    assign star_asset = 'star-white.svg'
+                  elsif col_idx == 2
+                    assign cell_type = block.settings.cell_2_type
+                    assign cell_text = block.settings.cell_2_text
+                    assign cell_stars = block.settings.cell_2_stars | default: 3
+                    assign cell_red = block.settings.cell_2_red
+                    assign is_featured = false
+                    assign star_asset = 'star-black.svg'
+                  else
+                    assign cell_type = block.settings.cell_3_type
+                    assign cell_text = block.settings.cell_3_text
+                    assign cell_stars = block.settings.cell_3_stars | default: 2
+                    assign cell_red = block.settings.cell_3_red
+                    assign is_featured = false
+                    assign star_asset = 'star-black.svg'
+                  endif
+                -%}
+
+                <div
+                  class="nw-compare__cell nw-compare__cell--value{% if is_featured %} nw-compare__cell--featured{% endif %}{% if cell_red and cell_type == 'text' %} nw-compare__cell--red{% endif %}"
+                  role="cell"
+                >
+                  {%- case cell_type -%}
+                    {%- when 'star' -%}
+                      <div class="nw-compare__stars" aria-label="{{ cell_stars }} out of 5 stars">
+                        {%- for i in (1..cell_stars) -%}
+                          <img
+                            src="{{ star_asset | asset_url }}"
+                            alt=""
+                            class="nw-compare__star-icon"
+                            width="22"
+                            height="22"
+                            loading="lazy"
+                            aria-hidden="true"
+                          >
+                        {%- endfor -%}
+                      </div>
+                    {%- when 'checkmark' -%}
+                      <img
+                        src="{{ 'icon-check.svg' | asset_url }}"
+                        alt="Yes"
+                        class="nw-compare__status-icon"
+                        width="26"
+                        height="26"
+                        loading="lazy"
+                      >
+                    {%- when 'cross' -%}
+                      <img
+                        src="{{ 'icon-cross.svg' | asset_url }}"
+                        alt="No"
+                        class="nw-compare__status-icon"
+                        width="24"
+                        height="24"
+                        loading="lazy"
+                      >
+                    {%- else -%}
+                      <span class="nw-compare__text">{{ cell_text | escape }}</span>
+                  {%- endcase -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+{% schema %}
+{
+  "name": "NW Compare",
+  "settings": [
+    {
+      "type": "header",
+      "content": "SECTION HEADER"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>US VS. THEM</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>How we stack up against the alternatives.</p>"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "HEADER COLORS"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "TABLE COLUMN 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "row-1-icon",
+      "label": "Icon/Image"
+    },
+    {
+      "type": "text",
+      "id": "row-1-title",
+      "label": "Title",
+      "default": "BASED DEAD SEA"
+    },
+
+    {
+      "type": "header",
+      "content": "TABLE COLUMN 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "row-2-icon",
+      "label": "Icon/Image"
+    },
+    {
+      "type": "text",
+      "id": "row-2-title",
+      "label": "Title",
+      "default": "BUFFERED GLYCINATE"
+    },
+
+    {
+      "type": "header",
+      "content": "TABLE COLUMN 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "row-3-icon",
+      "label": "Icon/Image"
+    },
+    {
+      "type": "text",
+      "id": "row-3-title",
+      "label": "Title",
+      "default": "OXIDE BLEND"
+    },
+
+    {
+      "type": "header",
+      "content": "CTA BUTTON"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show/Hide",
+      "default": false,
+      "id": "show-hide-btn"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "Our Certificate of Analysis",
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "select",
+      "id": "button_type",
+      "label": "Button Type",
+      "default": "secondary",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary"
+        }
+      ],
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "btn_icon",
+      "label": "Show Button Arrow Icon",
+      "default": true,
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "visible_if": "{{ section.settings.show-hide-btn == true }}"
+    },
+    {
+      "type": "header",
+      "content": "BACKGROUND"
+    },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background Type",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None (Transparent)"
+        },
+        {
+          "value": "color",
+          "label": "Solid Color"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background Gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Desktop Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Mobile Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "SECTION SPACING"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Desktop Top Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop Bottom Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Top Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nw-compare-row",
+      "name": "Comparison Row",
+      "settings": [
+        {
+          "type": "header",
+          "content": "ROW CONTENT"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Cost per night",
+          "label": "Feature Name"
+        },
+        {
+          "type": "header",
+          "content": "PRODUCT 1 (FEATURED)"
+        },
+        {
+          "type": "select",
+          "id": "cell_1_type",
+          "label": "Product 1 Content Type",
+          "default": "text",
+          "options": [
+            {
+              "label": "Text",
+              "value": "text"
+            },
+            {
+              "label": "Star Icon",
+              "value": "star"
+            },
+            {
+              "label": "Checkmark",
+              "value": "checkmark"
+            },
+            {
+              "label": "Cross",
+              "value": "cross"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "cell_1_text",
+          "default": "$0.90",
+          "label": "Product 1 Text",
+          "visible_if": "{{ block.settings.cell_1_type == 'text' }}"
+        },
+        {
+          "type": "range",
+          "id": "cell_1_stars",
+          "default": 5,
+          "label": "Product 1 Star Count",
+          "max": 5,
+          "min": 1,
+          "step": 1,
+          "visible_if": "{{ block.settings.cell_1_type == 'star' }}"
+        },
+        {
+          "type": "header",
+          "content": "PRODUCT 2"
+        },
+        {
+          "type": "select",
+          "id": "cell_2_type",
+          "label": "Product 2 Content Type",
+          "default": "text",
+          "options": [
+            {
+              "label": "Text",
+              "value": "text"
+            },
+            {
+              "label": "Star Icon",
+              "value": "star"
+            },
+            {
+              "label": "Checkmark",
+              "value": "checkmark"
+            },
+            {
+              "label": "Cross",
+              "value": "cross"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "cell_2_text",
+          "default": "$3.20",
+          "label": "Product 2 Text",
+          "visible_if": "{{ block.settings.cell_2_type == 'text' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "cell_2_red",
+          "label": "Highlight text in red",
+          "default": false,
+          "visible_if": "{{ block.settings.cell_2_type == 'text' }}"
+        },
+        {
+          "type": "range",
+          "id": "cell_2_stars",
+          "default": 3,
+          "label": "Product 2 Star Count",
+          "max": 5,
+          "min": 1,
+          "step": 1,
+          "visible_if": "{{ block.settings.cell_2_type == 'star' }}"
+        },
+        {
+          "type": "header",
+          "content": "PRODUCT 3"
+        },
+        {
+          "type": "select",
+          "id": "cell_3_type",
+          "label": "Product 3 Content Type",
+          "default": "text",
+          "options": [
+            {
+              "label": "Text",
+              "value": "text"
+            },
+            {
+              "label": "Star Icon",
+              "value": "star"
+            },
+            {
+              "label": "Checkmark",
+              "value": "checkmark"
+            },
+            {
+              "label": "Cross",
+              "value": "cross"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "cell_3_text",
+          "default": "$1.52",
+          "label": "Product 3 Text",
+          "visible_if": "{{ block.settings.cell_3_type == 'text' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "cell_3_red",
+          "label": "Highlight text in red",
+          "default": false,
+          "visible_if": "{{ block.settings.cell_3_type == 'text' }}"
+        },
+        {
+          "type": "range",
+          "id": "cell_3_stars",
+          "default": 2,
+          "label": "Product 3 Star Count",
+          "max": 5,
+          "min": 1,
+          "step": 1,
+          "visible_if": "{{ block.settings.cell_3_type == 'star' }}"
+        }
+      ]
+    }
+  ],
+  "tag": "section",
+  "presets": [
+    {
+      "name": "NW Compare",
+      "category": "NW SECTIONS",
+      "blocks": [
+        {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Cost per night",
+            "cell_1_type": "text",
+            "cell_1_text": "$0.90",
+            "cell_2_type": "text",
+            "cell_2_text": "$3.20",
+            "cell_2_red": true,
+            "cell_3_type": "text",
+            "cell_3_text": "$1.52",
+            "cell_3_red": true
+          }
+        },
+        {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Gentle nightly?",
+            "cell_1_type": "star",
+            "cell_1_stars": 5,
+            "cell_2_type": "star",
+            "cell_2_stars": 3,
+            "cell_3_type": "star",
+            "cell_3_stars": 2
+          }
+        },
+        {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Fully chelated?",
+            "cell_1_type": "checkmark",
+            "cell_2_type": "text",
+            "cell_2_text": "Partial",
+            "cell_3_type": "cross"
+          }
+        },
+        {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Named source?",
+            "cell_1_type": "checkmark",
+            "cell_2_type": "cross",
+            "cell_3_type": "cross"
+          }
+        },
+        {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Elemental magnesium",
+            "cell_1_type": "text",
+            "cell_1_text": "160mg",
+            "cell_2_type": "text",
+            "cell_2_text": "Not stated",
+            "cell_3_type": "text",
+            "cell_3_text": "Poorly absorbed"
+          }
+        },
+        {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "COA published?",
+            "cell_1_type": "checkmark",
+            "cell_2_type": "cross",
+            "cell_3_type": "cross"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

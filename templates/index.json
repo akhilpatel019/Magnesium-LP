@@ -382,7 +382,148 @@
         "button_alignment": "left",
         "center_img": "shopify://shop_images/Product_Image.png",
         "bg_type": "none",
-        "bg_color": "#FFFFFF",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_compare_VDFiJp": {
+      "type": "nw-compare",
+      "blocks": {
+        "nw_compare_row_Rej6WE": {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Cost per night",
+            "cell_1_type": "text",
+            "cell_1_text": "$0.90",
+            "cell_1_stars": 5,
+            "cell_2_type": "text",
+            "cell_2_text": "$3.20",
+            "cell_2_red": true,
+            "cell_2_stars": 3,
+            "cell_3_type": "text",
+            "cell_3_text": "$1.52",
+            "cell_3_red": true,
+            "cell_3_stars": 2
+          }
+        },
+        "nw_compare_row_HBJjxP": {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Gentle nightly?",
+            "cell_1_type": "star",
+            "cell_1_text": "$0.90",
+            "cell_1_stars": 5,
+            "cell_2_type": "star",
+            "cell_2_text": "$3.20",
+            "cell_2_red": false,
+            "cell_2_stars": 3,
+            "cell_3_type": "star",
+            "cell_3_text": "$1.52",
+            "cell_3_red": false,
+            "cell_3_stars": 2
+          }
+        },
+        "nw_compare_row_4zzMDk": {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Fully chelated?",
+            "cell_1_type": "checkmark",
+            "cell_1_text": "$0.90",
+            "cell_1_stars": 5,
+            "cell_2_type": "text",
+            "cell_2_text": "Partial",
+            "cell_2_red": false,
+            "cell_2_stars": 3,
+            "cell_3_type": "cross",
+            "cell_3_text": "$1.52",
+            "cell_3_red": false,
+            "cell_3_stars": 2
+          }
+        },
+        "nw_compare_row_T3qVM6": {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Named source?",
+            "cell_1_type": "checkmark",
+            "cell_1_text": "$0.90",
+            "cell_1_stars": 5,
+            "cell_2_type": "cross",
+            "cell_2_text": "$3.20",
+            "cell_2_red": false,
+            "cell_2_stars": 3,
+            "cell_3_type": "cross",
+            "cell_3_text": "$1.52",
+            "cell_3_red": false,
+            "cell_3_stars": 2
+          }
+        },
+        "nw_compare_row_tNTF8C": {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "Elemental magnesium",
+            "cell_1_type": "text",
+            "cell_1_text": "160mg",
+            "cell_1_stars": 5,
+            "cell_2_type": "text",
+            "cell_2_text": "Not stated",
+            "cell_2_red": false,
+            "cell_2_stars": 3,
+            "cell_3_type": "text",
+            "cell_3_text": "Poorly absorbed",
+            "cell_3_red": false,
+            "cell_3_stars": 2
+          }
+        },
+        "nw_compare_row_CW8grj": {
+          "type": "nw-compare-row",
+          "settings": {
+            "title": "COA published?",
+            "cell_1_type": "checkmark",
+            "cell_1_text": "$0.90",
+            "cell_1_stars": 5,
+            "cell_2_type": "cross",
+            "cell_2_text": "$3.20",
+            "cell_2_red": false,
+            "cell_2_stars": 3,
+            "cell_3_type": "cross",
+            "cell_3_text": "$1.52",
+            "cell_3_red": false,
+            "cell_3_stars": 2
+          }
+        }
+      },
+      "block_order": [
+        "nw_compare_row_Rej6WE",
+        "nw_compare_row_HBJjxP",
+        "nw_compare_row_4zzMDk",
+        "nw_compare_row_T3qVM6",
+        "nw_compare_row_tNTF8C",
+        "nw_compare_row_CW8grj"
+      ],
+      "name": "NW Compare",
+      "settings": {
+        "heading": "<p>US VS. THEM</p>",
+        "description": "<p>How we stack up against the alternatives.</p>",
+        "header_alignment": "center",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "row-1-title": "BASED DEAD SEA",
+        "row-2-icon": "shopify://shop_images/5805deb861bc8d2661a7b38c2351ece20bd5938d.png",
+        "row-2-title": "BUFFERED GLYCINATE",
+        "row-3-icon": "shopify://shop_images/ad84dbba651493f89702dbd2dcd96bbc3a7827d1.png",
+        "row-3-title": "OXIDE BLEND",
+        "show-hide-btn": false,
+        "button_text": "Our Certificate of Analysis",
+        "button_link": "",
+        "button_type": "secondary",
+        "btn_icon": true,
+        "button_alignment": "left",
+        "bg_type": "none",
+        "bg_color": "#ffffff",
         "bg_gradient": "",
         "padding_top_desktop": 100,
         "padding_bottom_desktop": 100,
@@ -397,6 +538,7 @@
     "nw_split_content_LJ3Ubm",
     "nw_origin_accordion_MTdkiD",
     "nw_review_tabs_dR3aVW",
-    "nw_image_with_text_LjiqjQ"
+    "nw_image_with_text_LjiqjQ",
+    "nw_compare_VDFiJp"
   ]
 }
