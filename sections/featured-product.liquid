@@ -1,3 +1,6 @@
+{% assign shell_selector = '.nw-featured-product.section-' | append: section.id %}
+{% render 'nw-section-shell', selector: shell_selector %}
+
 {%- liquid
   assign product = section.settings.product
   if product == null
@@ -21,29 +24,17 @@
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
+  {{ 'nw-featured-product.css' | asset_url | stylesheet_tag }}
   {% unless section.settings.product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
     {{ 'component-swatch.css' | asset_url | stylesheet_tag }}
     {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
   {% endunless %}
 
-  {%- style -%}
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-    }
-
-    @media screen and (min-width: 750px) {
-      .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
-      }
-    }
-  {%- endstyle -%}
-
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'nw-featured-product.js' | asset_url }}" defer="defer"></script>
 
   {% comment %} TODO: assign `product.selected_or_first_available_variant` to variable and replace usage to reduce verbosity {% endcomment %}
 
@@ -71,12 +62,75 @@
   {%- unless placeholder -%}
     <product-component view-event-payload="{{ product | standard_event_data: 'view' | escape }}">
   {%- endunless -%}
-  <section class="color-{{ section.settings.color_scheme }} {% if section.settings.secondary_background %}background-secondary{% else %}gradient{% endif %}">
-    <div class="page-width section-{{ section.id }}-padding{% if section.settings.secondary_background %} isolate{% endif %}">
-      <div class="featured-product product product--{{ section.settings.media_size }} grid grid--1-col gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }}{% if section.settings.secondary_background == false %} isolate{% endif %} {% if product.media.size > 0 or section.settings.product == blank %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+  <section class="nw-featured-product section-{{ section.id }} color-{{ section.settings.color_scheme }}">
+    <div class="page-width{% if section.settings.secondary_background %} isolate{% endif %}">
+      {%- assign header_align = section.settings.header_alignment | default: 'center' -%}
+      {%- if section.settings.show_rating_badge or section.settings.heading != blank or section.settings.description != blank -%}
+        <div class="nw-featured-product__top nw-section-header--align-{{ header_align }}">
+          {%- if section.settings.show_rating_badge -%}
+            <div class="nw-featured-product__rating">
+              {%- if section.settings.rating_stars > 0 -%}
+                <div class="nw-featured-product__stars" aria-label="{{ section.settings.rating_stars }} out of 5 stars">
+                  {%- for i in (1..section.settings.rating_stars) -%}
+                    <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M6.592 0L8.504 4.288L13.184 4.992L9.888 8.2L10.728 12.864L6.592 10.648L2.456 12.864L3.296 8.2L0 4.992L4.68 4.288L6.592 0Z" fill="#D7A718"/>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              {%- if section.settings.rating_label != blank -%}
+                <div
+                  class="nw-featured-product__rating-label"
+                  style="background-color: {{ section.settings.rating_label_bg | default: '#F0F7F6' }}; color: {{ section.settings.rating_label_color | default: '#1D6A64' }};"
+                >
+                  {{ section.settings.rating_label }}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- capture header_class -%}nw-featured-product__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}{%- endcapture -%}
+          {% render 'nw-section-header',
+            heading: section.settings.heading,
+            description: section.settings.description,
+            heading_color: section.settings.heading_color,
+            description_color: section.settings.description_color,
+            align: header_align,
+            class: header_class
+          %}
+        </div>
+      {%- endif -%}
+      <div class="featured-product product product--{{ section.settings.media_size }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }}{% if section.settings.secondary_background == false %} isolate{% endif %} {% if product.media.size > 0 or section.settings.product == blank %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {%- unless placeholder -%}
-            {% render 'product-media-gallery', product: product, variant_images: variant_images, limit: 1 %}
+            {% render 'product-media-gallery', product: product, variant_images: variant_images%}
+            {%- assign trust_badges = product.metafields.custom.trust_badges.value -%}
+            {%- if trust_badges != blank -%}
+              <div class="nw-trust-badges">
+                {%- for badge in trust_badges -%}
+                  <div class="nw-trust-badges__item">
+                    {%- if badge.icon.value != blank -%}
+                      {%- assign badge_alt = badge.title.value | default: '' | escape -%}
+                      <div class="nw-trust-badges__icon">
+                        {{
+                          badge.icon.value
+                          | image_url: width: 64
+                          | image_tag: loading: 'lazy', alt: badge_alt
+                        }}
+                      </div>
+                    {%- endif -%}
+                    <div class="nw-trust-badges__content">
+                      {%- if badge.title.value != blank -%}
+                        <div class="nw-trust-badges__title">{{ badge.title.value | escape }}</div>
+                      {%- endif -%}
+                      {%- if badge.subtitle.value != blank -%}
+                        <div class="nw-trust-badges__subtitle">{{ badge.subtitle.value | escape }}</div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
           {%- else -%}
             <div class="product__media-item">
               <div
@@ -415,6 +469,13 @@
                     product_form_id: product_form_id,
                     section_id: section.id
                   -%}
+                {%- when 'subscription_plans' -%}
+                  {%- render 'nw-subscription-plans',
+                    block: block,
+                    product: product,
+                    product_form_id: product_form_id,
+                    section_id: section.id
+                  -%}
                 {%- when 'custom_liquid' -%}
                   {{ block.settings.custom_liquid }}
                 {%- when 'rating' -%}
@@ -459,7 +520,7 @@
                   {% render 'icon-with-text', block: block %}
               {%- endcase -%}
             {%- endfor -%}
-            <a
+            {% comment %} <a
               {% if product == blank %}
                 role="link" aria-disabled="true"
               {% else %}
@@ -469,7 +530,7 @@
             >
               {{ 'products.product.view_full_details' | t }}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
-            </a>
+            </a> {% endcomment %}
           </section>
         </div>
       </div>
@@ -687,6 +748,33 @@
       ]
     },
     {
+      "type": "subscription_plans",
+      "name": "Subscription Plans",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "product",
+          "id": "six_month_product",
+          "label": "6-Month Supply Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "gift_image_1",
+          "label": "Month 2 Gift Image (E-Book)"
+        },
+        {
+          "type": "image_picker",
+          "id": "gift_image_2",
+          "label": "Month 3 Gift Image (Shilajit)"
+        },
+        {
+          "type": "image_picker",
+          "id": "gift_image_3",
+          "label": "Month 4 Gift Image (Magnesium)"
+        }
+      ]
+    },
+    {
       "type": "share",
       "name": "t:sections.featured-product.blocks.share.name",
       "limit": 1,
@@ -797,6 +885,10 @@
             {
               "value": "none",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
+            },
+            {
+              "value": "nw_check_mark",
+              "label": "NW Check Mark"
             },
             {
               "value": "apple",
@@ -999,6 +1091,10 @@
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
             },
             {
+              "value": "nw_check_mark",
+              "label": "NW Check Mark"
+            },
+            {
               "value": "apple",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
             },
@@ -1199,6 +1295,10 @@
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
             },
             {
+              "value": "nw_check_mark",
+              "label": "NW Check Mark"
+            },
+            {
               "value": "apple",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
             },
@@ -1390,22 +1490,104 @@
     }
   ],
   "settings": [
+  {
+    "type": "header",
+    "content": "PRODUCT"
+   },
     {
       "type": "product",
       "id": "product",
       "label": "t:sections.featured-product.settings.product.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
+    },  
+  
+  {
+      "type": "header",
+      "content": "RATING BADGE"
     },
     {
       "type": "checkbox",
-      "id": "secondary_background",
-      "default": false,
-      "label": "t:sections.featured-product.settings.secondary_background.label"
+      "id": "show_rating_badge",
+      "label": "Show Rating Badge",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "rating_stars",
+      "label": "Stars Count",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "visible_if": "{{ section.settings.show_rating_badge == true }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "rating_label",
+      "label": "Rating Label",
+      "default": "Rated 5/5 from 1,229+ reviews",
+      "visible_if": "{{ section.settings.show_rating_badge == true }}"
+    },
+    {
+      "type": "color",
+      "id": "rating_label_bg",
+      "label": "Rating Label Background",
+      "default": "#F0F7F6",
+      "visible_if": "{{ section.settings.show_rating_badge == true }}"
+    },
+    {
+      "type": "color",
+      "id": "rating_label_color",
+      "label": "Rating Label Text Color",
+      "default": "#1D6A64",
+      "visible_if": "{{ section.settings.show_rating_badge == true }}"
+    },
+    {
+      "type": "header",
+      "content": "SECTION HEADER"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>TRY YOUR FIRST MONTH TONIGHT</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>60 capsules. 2 capsules daily. <strong>160mg</strong> elemental magnesium, backed by a 30-day guarantee</p>"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#000000"
     },
     {
       "type": "header",
@@ -1452,6 +1634,50 @@
       ],
       "default": "contain",
       "label": "t:sections.main-product.settings.media_fit.label"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "t:sections.main-product.settings.gallery_layout.options__1.label"
+        },
+        {
+          "value": "columns",
+          "label": "t:sections.main-product.settings.gallery_layout.options__2.label"
+        },
+        {
+          "value": "thumbnail",
+          "label": "t:sections.main-product.settings.gallery_layout.options__3.label"
+        },
+        {
+          "value": "thumbnail_slider",
+          "label": "t:sections.main-product.settings.gallery_layout.options__4.label"
+        }
+      ],
+      "default": "thumbnail_slider",
+      "label": "t:sections.main-product.settings.gallery_layout.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_thumbnails",
+      "options": [
+        {
+          "value": "columns",
+          "label": "t:sections.main-product.settings.mobile_thumbnails.options__1.label"
+        },
+        {
+          "value": "show",
+          "label": "t:sections.main-product.settings.mobile_thumbnails.options__2.label"
+        },
+        {
+          "value": "hide",
+          "label": "t:sections.main-product.settings.mobile_thumbnails.options__3.label"
+        }
+      ],
+      "default": "show",
+      "label": "t:sections.main-product.settings.mobile_thumbnails.label"
     },
     {
       "type": "select",
@@ -1503,27 +1729,100 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "BACKGROUND"
+    },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background Type",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None (Transparent)"
+        },
+        {
+          "value": "color",
+          "label": "Solid Color"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background Gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Desktop Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Mobile Background Image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "SECTION SPACING"
     },
     {
       "type": "range",
-      "id": "padding_top",
+      "id": "padding_top_desktop",
+      "label": "Desktop Top Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop Bottom Padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Top Padding",
       "min": 0,
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
+      "default": 40
     },
     {
       "type": "range",
-      "id": "padding_bottom",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Bottom Padding",
       "min": 0,
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
+      "default": 40
     }
   ],
   "presets": [
