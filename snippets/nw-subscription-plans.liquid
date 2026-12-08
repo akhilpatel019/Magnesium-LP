@@ -38,16 +38,11 @@
   assign default_selling_plan_id = one_month_allocation.selling_plan.id
 -%}
 
+{%- if product != blank and product.selling_plan_groups.size > 0 and one_month_allocation != null -%}
 {%- capture nw_plans_gifts -%}
   <div class="nw-plans__gifts">
     <div class="nw-plans__gifts-heading">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <rect x="2" y="6" width="12" height="2.5" rx="0.5" fill="#1A7F7A"/>
-        <path d="M3 8.5H13V13.5C13 13.7761 12.7761 14 12.5 14H3.5C3.22386 14 3 13.7761 3 13.5V8.5Z" fill="#1A7F7A"/>
-        <path d="M8 6V14" stroke="#FFFFFF" stroke-width="1.3"/>
-        <path d="M8 6C8 6 5.2 6 4.5 4.5C3.9 3.2 5.4 2 6.8 3C7.5 3.5 8 6 8 6Z" stroke="#1A7F7A" stroke-width="1.2"/>
-        <path d="M8 6C8 6 10.8 6 11.5 4.5C12.1 3.2 10.6 2 9.2 3C8.5 3.5 8 6 8 6Z" stroke="#1A7F7A" stroke-width="1.2"/>
-      </svg>
+      <span class="nw-plans__gifts-icon" aria-hidden="true">{{- 'nw-gift-icon.svg' | inline_asset_content -}}</span>
       <span>GET FREE GIFTS WITH SUBSCRIPTION</span>
     </div>
 
@@ -113,6 +108,7 @@
   >
 
   {%- comment -%} 6-Month Supply {%- endcomment -%}
+  {%- if six_month_allocation != null -%}
   <label
     class="nw-plans__card nw-plans__card--has-badge"
     data-plan-option="6-month"
@@ -144,33 +140,19 @@
       <div class="nw-plans__details">
         <ul class="nw-plans__perks">
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M5.5 2.5C6.88071 1.11929 9.11929 1.11929 10.5 2.5L13.5 5.5C14.8807 6.88071 14.8807 9.11929 13.5 10.5L10.5 13.5C9.11929 14.8807 6.88071 14.8807 5.5 13.5L2.5 10.5C1.11929 9.11929 1.11929 6.88071 2.5 5.5L5.5 2.5Z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M5.5 5.5L10.5 10.5" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-1.svg' | inline_asset_content -}}</span>
             <span>$0.76 per night</span>
           </li>
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8.5V3.5C2 2.67157 2.67157 2 3.5 2H8.5L14 7.5L8.5 13L2 8.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-              <circle cx="5.5" cy="5.5" r="1" fill="currentColor"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-2.svg' | inline_asset_content -}}</span>
             <span>Save an extra 49%</span>
           </li>
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M1.5 3.5H10V11.5H1.5V3.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M10 6H12.8L14.5 8.2V11.5H10V6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-              <circle cx="4.5" cy="12" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.2"/>
-              <circle cx="12" cy="12" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-3.svg' | inline_asset_content -}}</span>
             <span>6 bottles (360 capsules) for 6 months</span>
           </li>
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M8 4.8V8.2L10.3 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-4.svg' | inline_asset_content -}}</span>
             <span>Adjust or cancel anytime</span>
           </li>
         </ul>
@@ -179,6 +161,7 @@
       </div>
     </div>
   </label>
+  {%- endif -%}
 
   {%- comment -%} 1-Month Supply (default selected) {%- endcomment -%}
   <label
@@ -213,33 +196,19 @@
       <div class="nw-plans__details">
         <ul class="nw-plans__perks">
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M5.5 2.5C6.88071 1.11929 9.11929 1.11929 10.5 2.5L13.5 5.5C14.8807 6.88071 14.8807 9.11929 13.5 10.5L10.5 13.5C9.11929 14.8807 6.88071 14.8807 5.5 13.5L2.5 10.5C1.11929 9.11929 1.11929 6.88071 2.5 5.5L5.5 2.5Z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M5.5 5.5L10.5 10.5" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-1.svg' | inline_asset_content -}}</span>
             <span>$0.90 per night</span>
           </li>
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8.5V3.5C2 2.67157 2.67157 2 3.5 2H8.5L14 7.5L8.5 13L2 8.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-              <circle cx="5.5" cy="5.5" r="1" fill="currentColor"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-2.svg' | inline_asset_content -}}</span>
             <span>Save an extra 10%</span>
           </li>
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M1.5 3.5H10V11.5H1.5V3.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M10 6H12.8L14.5 8.2V11.5H10V6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-              <circle cx="4.5" cy="12" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.2"/>
-              <circle cx="12" cy="12" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-3.svg' | inline_asset_content -}}</span>
             <span>1 bottle (60 capsules) delivered monthly</span>
           </li>
           <li class="nw-plans__perk">
-            <svg class="nw-plans__perk-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M8 4.8V8.2L10.3 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
+            <span class="nw-plans__perk-icon" aria-hidden="true">{{- 'nw-plan-icon-4.svg' | inline_asset_content -}}</span>
             <span>Adjust or cancel anytime</span>
           </li>
         </ul>
@@ -280,3 +249,4 @@
     </div>
   </label>
 </div>
+{%- endif -%}

@@ -469,6 +469,18 @@
                     product_form_id: product_form_id,
                     section_id: section.id
                   -%}
+                  {%- if block.settings.dispatch_icon != blank or block.settings.dispatch_text != blank -%}
+                    <div class="nw-featured-product__dispatch">
+                      {%- if block.settings.dispatch_icon != blank -%}
+                        <span class="nw-featured-product__dispatch-icon" aria-hidden="true">
+                          {{ block.settings.dispatch_icon | image_url: width: 48 | image_tag: loading: 'lazy', alt: '' }}
+                        </span>
+                      {%- endif -%}
+                      {%- if block.settings.dispatch_text != blank -%}
+                        <span class="nw-featured-product__dispatch-text">{{ block.settings.dispatch_text }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
                 {%- when 'subscription_plans' -%}
                   {%- render 'nw-subscription-plans',
                     block: block,
@@ -744,6 +756,17 @@
           "default": true,
           "label": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.label",
           "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "dispatch_icon",
+          "label": "Dispatch icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "dispatch_text",
+          "default": "Order within 01:30 for same-day dispatch",
+          "label": "Dispatch text"
         }
       ]
     },
