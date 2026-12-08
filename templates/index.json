@@ -154,6 +154,74 @@
         "padding_bottom_mobile": 48
       }
     },
+    "featured_product_6XwmfM": {
+      "type": "featured-product",
+      "blocks": {
+        "icon_with_text_LjEK9h": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "icon_1": "nw_check_mark",
+            "heading_1": "&nbsp;Fully Chelated&nbsp;",
+            "icon_2": "nw_check_mark",
+            "heading_2": "&nbsp;Single Ingredient&nbsp;",
+            "icon_3": "nw_check_mark",
+            "heading_3": "&nbsp;Made in USA&nbsp;"
+          }
+        },
+        "subscription_plans_Ea6gYH": {
+          "type": "subscription_plans",
+          "settings": {
+            "six_month_product": "dead-sea-magnesium-6-month-supply",
+            "gift_image_1": "shopify://shop_images/free-gift-1.png",
+            "gift_image_2": "shopify://shop_images/free-gift-2.png",
+            "gift_image_3": "shopify://shop_images/free-gift-3.png"
+          }
+        },
+        "buy_buttons_XVQCkA": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        }
+      },
+      "block_order": [
+        "icon_with_text_LjEK9h",
+        "subscription_plans_Ea6gYH",
+        "buy_buttons_XVQCkA"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "dead-sea-magnesium-glycinate",
+        "show_rating_badge": true,
+        "rating_stars": 5,
+        "rating_label": "Rated <strong>5/5 </strong>from <strong>1,229+</strong> reviews",
+        "rating_label_bg": "#f0f7f6",
+        "rating_label_color": "#1d6a64",
+        "heading": "<p>TRY YOUR FIRST MONTH TONIGHT</p>",
+        "description": "<p>60 capsules. 2 capsules daily. <strong>160mg</strong> elemental magnesium, backed by a 30-day guarantee</p>",
+        "header_alignment": "center",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "hover",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "bg_type": "none",
+        "bg_color": "#974646",
+        "bg_gradient": "",
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
     "nw_origin_accordion_MTdkiD": {
       "type": "nw-origin-accordion",
       "blocks": {
@@ -705,6 +773,7 @@
     "nw_hero_cVdc7t",
     "nw_benefits_R9GHBc",
     "nw_split_content_LJ3Ubm",
+    "featured_product_6XwmfM",
     "nw_origin_accordion_MTdkiD",
     "nw_review_tabs_dR3aVW",
     "nw_image_with_text_LjiqjQ",
