@@ -182,7 +182,9 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": false,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": true,
+            "dispatch_icon": "shopify://shop_images/Frame_4bc9737e-411f-41d5-aaba-32e0cb2fa68a.svg",
+            "dispatch_text": "Order within 01:30 for same-day dispatch"
           }
         }
       },
@@ -197,8 +199,8 @@
         "show_rating_badge": true,
         "rating_stars": 5,
         "rating_label": "Rated <strong>5/5 </strong>from <strong>1,229+</strong> reviews",
-        "rating_label_bg": "#f0f7f6",
-        "rating_label_color": "#1d6a64",
+        "rating_label_bg": "#f4f8f8",
+        "rating_label_color": "#1d7879",
         "heading": "<p>TRY YOUR FIRST MONTH TONIGHT</p>",
         "description": "<p>60 capsules. 2 capsules daily. <strong>160mg</strong> elemental magnesium, backed by a 30-day guarantee</p>",
         "header_alignment": "center",
