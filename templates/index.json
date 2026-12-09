@@ -31,7 +31,7 @@
         "button_type": "primary",
         "btn_icon": true,
         "button_alignment": "center",
-        "cta_text": "&nbsp;Try It Risk-Free for 30 Days&nbsp;",
+        "cta_text": "Try It Risk-Free for 30 Days",
         "bg_type": "color",
         "bg_color": "#f4f8f8",
         "bg_gradient": "",
@@ -186,12 +186,17 @@
             "dispatch_icon": "shopify://shop_images/Frame_4bc9737e-411f-41d5-aaba-32e0cb2fa68a.svg",
             "dispatch_text": "Order within 01:30 for same-day dispatch"
           }
+        },
+        "product_specifications_VEjMeq": {
+          "type": "product_specifications",
+          "settings": {}
         }
       },
       "block_order": [
         "icon_with_text_LjEK9h",
         "subscription_plans_Ea6gYH",
-        "buy_buttons_XVQCkA"
+        "buy_buttons_XVQCkA",
+        "product_specifications_VEjMeq"
       ],
       "name": "t:sections.featured-product.presets.name",
       "settings": {
