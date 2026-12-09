@@ -82,7 +82,40 @@
           {%- else -%}
             {% render 'product-media-gallery', variant_images: variant_images %}
           {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust_badges' -%}
+              {%- assign trust_badges = product.metafields.custom.trust_badges.value -%}
+              {%- if trust_badges != blank -%}
+                {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                <div class="bundle-pdp-trust-badges" {{ block.shopify_attributes }}>
+                  {%- for badge in trust_badges -%}
+                    <div class="bundle-pdp-trust-badges__item">
+                      {%- if badge.icon != blank -%}
+                        <div class="bundle-pdp-trust-badges__icon">
+                          {{
+                            badge.icon
+                            | image_url: width: 64
+                            | image_tag:
+                              loading: 'lazy',
+                              width: 24,
+                              height: 24,
+                              alt: badge.title | default: '' | escape
+                          }}
+                        </div>
+                      {%- endif -%}
+                      {%- if badge.title != blank -%}
+                        <span class="bundle-pdp-trust-badges__title">{{ badge.title | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
         </div>
+
+        
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
             id="ProductInfo-{{ section.id }}"
@@ -762,6 +795,11 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "trust_badges",
+      "name": "Trust badges",
+      "limit": 1
     },
     {
       "type": "text",

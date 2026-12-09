@@ -146,3 +146,52 @@
   width: 60%;
   height: 60%;
 }
+
+/* Trust Badges (Below Media Gallery) */
+.bundle-pdp-trust-badges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  font-family: var(--nw-pdp-font, inherit);
+}
+
+.bundle-pdp-trust-badges__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+
+.bundle-pdp-trust-badges__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.bundle-pdp-trust-badges__icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.bundle-pdp-trust-badges__title {
+    font-size: 15px;
+    line-height: 1.35;
+    color: #333232;
+    font-weight: 400;
+}
+
+@media screen and (max-width: 749px) {
+  .bundle-pdp-trust-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+    padding: 14px 4px 4px;
+  }
+}

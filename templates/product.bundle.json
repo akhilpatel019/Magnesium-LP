@@ -12,6 +12,10 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "trust_badges_xckTmL": {
+          "type": "trust_badges",
+          "settings": {}
+        },
         "title": {
           "type": "title",
           "settings": {}
@@ -45,6 +49,7 @@
         }
       },
       "block_order": [
+        "trust_badges_xckTmL",
         "title",
         "price",
         "variant_picker",
