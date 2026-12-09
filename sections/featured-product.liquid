@@ -488,6 +488,11 @@
                     product_form_id: product_form_id,
                     section_id: section.id
                   -%}
+                {%- when 'product_specifications' -%}
+                  {%- render 'nw-product-specifications',
+                    block: block,
+                    product: product
+                  -%}
                 {%- when 'custom_liquid' -%}
                   {{ block.settings.custom_liquid }}
                 {%- when 'rating' -%}
@@ -767,6 +772,17 @@
           "id": "dispatch_text",
           "default": "Order within 01:30 for same-day dispatch",
           "label": "Dispatch text"
+        }
+      ]
+    },
+    {
+      "type": "product_specifications",
+      "name": "Product Specifications",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "This block loads data from the product's custom.product_specification_new metafield (Product Specifications metaobjects). If the selected product doesn't have this metafield set, nothing will be shown. You can add or edit this data in Shopify Admin under Products > Metafields."
         }
       ]
     },

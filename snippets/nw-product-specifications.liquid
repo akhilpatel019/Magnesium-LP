@@ -1,0 +1,40 @@
+{%- liquid
+  assign specifications = product.metafields.custom.product_specification_new.value
+-%}
+
+{%- if product != blank and specifications != blank -%}
+  <div class="nw-specs" {{ block.shopify_attributes }}>
+    {%- for spec in specifications -%}
+      {%- assign spec_title = spec.tittle.value -%}
+      {%- if spec_title != blank or spec.description != blank -%}
+        {%- assign spec_id = 'nw-spec-' | append: block.id | append: '-' | append: forloop.index -%}
+        <div class="nw-specs__item">
+          <input
+            type="checkbox"
+            class="nw-specs__toggle"
+            id="{{ spec_id }}"
+            {% if forloop.first %}checked{% endif %}
+          >
+          <label for="{{ spec_id }}" class="nw-specs__summary">
+            <span class="nw-specs__title">{{ spec_title | escape }}</span>
+            <span class="nw-specs__icons" aria-hidden="true">
+              <span class="nw-specs__icon nw-specs__icon--plus">
+                {{- 'nw-specification-pluse-cirecle.svg' | inline_asset_content -}}
+              </span>
+              <span class="nw-specs__icon nw-specs__icon--minus">
+                {{- 'nw-specification-minus-cirecle.svg' | inline_asset_content -}}
+              </span>
+            </span>
+          </label>
+          <div class="nw-specs__panel">
+            <div class="nw-specs__panel-inner">
+              <div class="nw-specs__content rte">
+                {{ spec.description | metafield_tag }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
