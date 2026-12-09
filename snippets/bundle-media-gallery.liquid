@@ -1,0 +1,181 @@
+{% comment %}
+  Renders a rounded Swiper media gallery with bottom-center pagination dots pill
+  and a pause/play toggle button for the Bundle PDP.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+{% endcomment %}
+
+{{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+
+{%- assign media_count = product.media.size -%}
+
+<div
+  id="BundleMediaGallery-{{ section.id }}"
+  class="bundle-pdp-gallery"
+  data-section-id="{{ section.id }}"
+  data-media-count="{{ media_count }}"
+>
+  {%- if media_count > 0 -%}
+    <div class="swiper bundle-pdp-gallery__swiper">
+      <div class="swiper-wrapper">
+        {%- for media in product.media -%}
+          <div class="swiper-slide" data-media-id="{{ media.id }}">
+            <div class="bundle-pdp-gallery__media">
+              {%- case media.media_type -%}
+                {%- when 'video' -%}
+                  {{
+                    media
+                    | video_tag:
+                      image_size: '1200x',
+                      autoplay: false,
+                      loop: section.settings.enable_video_looping,
+                      controls: true,
+                      muted: true,
+                      class: 'bundle-pdp-gallery__video'
+                  }}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag: class: 'bundle-pdp-gallery__video' }}
+                {%- else -%}
+                  {%- assign img_loading = 'lazy' -%}
+                  {%- assign img_fetchpriority = 'auto' -%}
+                  {%- if forloop.first -%}
+                    {%- assign img_loading = 'eager' -%}
+                    {%- assign img_fetchpriority = 'high' -%}
+                  {%- endif -%}
+                  {{
+                    media
+                    | image_url: width: 1400
+                    | image_tag:
+                      loading: img_loading,
+                      fetchpriority: img_fetchpriority,
+                      widths: '400, 600, 800, 1000, 1200, 1400',
+                      sizes: '(min-width: 990px) 55vw, 100vw',
+                      class: 'bundle-pdp-gallery__img',
+                      alt: media.alt | default: product.title | escape
+                  }}
+              {%- endcase -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if media_count > 1 -%}
+      <div class="bundle-pdp-gallery__controls">
+        <div class="bundle-pdp-gallery__pagination swiper-pagination"></div>
+        <button
+          type="button"
+          class="bundle-pdp-gallery__toggle"
+          data-paused="false"
+          aria-label="Pause gallery slideshow"
+          aria-pressed="false"
+        >
+          <img
+            src="{{ 'pause-icon-pdp.svg' | asset_url }}"
+            alt=""
+            width="9"
+            height="9"
+            class="bundle-pdp-gallery__icon bundle-pdp-gallery__icon--pause"
+          >
+          <img
+            src="{{ 'play-icon-pdp.svg' | asset_url }}"
+            alt=""
+            width="9"
+            height="9"
+            class="bundle-pdp-gallery__icon bundle-pdp-gallery__icon--play"
+          >
+        </button>
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    <div class="bundle-pdp-gallery__placeholder">
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+  (function () {
+    function initBundleGallery(root) {
+      if (!root || root.dataset.initialized === 'true') return;
+      var swiperEl = root.querySelector('.bundle-pdp-gallery__swiper');
+      if (!swiperEl) return;
+
+      var mediaCount = parseInt(root.dataset.mediaCount || '0', 10);
+      var paginationEl = root.querySelector('.bundle-pdp-gallery__pagination');
+      var toggleBtn = root.querySelector('.bundle-pdp-gallery__toggle');
+
+      window.nwWhenSwiperReady(function () {
+        if (root.dataset.initialized === 'true') return;
+        root.dataset.initialized = 'true';
+
+        var shouldAutoplay = mediaCount > 1 && window.nwAutoplayEnabled(true);
+
+        var swiper = new Swiper(swiperEl, {
+          slidesPerView: 1,
+          spaceBetween: 0,
+          loop: mediaCount > 1,
+          speed: 450,
+          pagination: paginationEl
+            ? {
+                el: paginationEl,
+                clickable: true,
+              }
+            : false,
+          autoplay: shouldAutoplay
+            ? {
+                delay: 4000,
+                disableOnInteraction: false,
+              }
+            : false,
+        });
+
+        root._bundleSwiper = swiper;
+
+        if (toggleBtn) {
+          var setPausedState = function (isPaused) {
+            toggleBtn.dataset.paused = isPaused ? 'true' : 'false';
+            toggleBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+            toggleBtn.setAttribute(
+              'aria-label',
+              isPaused ? 'Play gallery slideshow' : 'Pause gallery slideshow'
+            );
+          };
+
+          if (!shouldAutoplay) {
+            setPausedState(true);
+          }
+
+          toggleBtn.addEventListener('click', function () {
+            var isPaused = toggleBtn.dataset.paused === 'true';
+            if (isPaused) {
+              if (swiper.params.autoplay) {
+                swiper.autoplay.start();
+              }
+              setPausedState(false);
+            } else {
+              if (swiper.autoplay && swiper.autoplay.running) {
+                swiper.autoplay.stop();
+              }
+              setPausedState(true);
+            }
+          });
+        }
+      });
+    }
+
+    var galleryEl = document.getElementById('BundleMediaGallery-{{ section.id }}');
+    initBundleGallery(galleryEl);
+
+    document.addEventListener('shopify:section:load', function (event) {
+      if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+        var reloaded = document.getElementById('BundleMediaGallery-{{ section.id }}');
+        if (reloaded) {
+          reloaded.dataset.initialized = 'false';
+          initBundleGallery(reloaded);
+        }
+      }
+    });
+  })();
+</script>
