@@ -4,11 +4,18 @@
 
   Accepts:
   - product: {Object} Product Liquid object
+  - variant_images: {Array} List of variant-attached image src strings
 {% endcomment %}
 
 {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
 
-{%- assign media_count = product.media.size -%}
+{%- assign media_count = 0 -%}
+{%- for media in product.media -%}
+  {%- if section.settings.hide_variants and variant_images contains media.src -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- assign media_count = media_count | plus: 1 -%}
+{%- endfor -%}
 
 <div
   id="BundleMediaGallery-{{ section.id }}"
@@ -19,7 +26,11 @@
   {%- if media_count > 0 -%}
     <div class="swiper bundle-pdp-gallery__swiper">
       <div class="swiper-wrapper">
+        {%- assign is_first_slide = true -%}
         {%- for media in product.media -%}
+          {%- if section.settings.hide_variants and variant_images contains media.src -%}
+            {%- continue -%}
+          {%- endif -%}
           <div class="swiper-slide" data-media-id="{{ media.id }}">
             <div class="bundle-pdp-gallery__media">
               {%- case media.media_type -%}
@@ -39,7 +50,7 @@
                 {%- else -%}
                   {%- assign img_loading = 'lazy' -%}
                   {%- assign img_fetchpriority = 'auto' -%}
-                  {%- if forloop.first -%}
+                  {%- if is_first_slide -%}
                     {%- assign img_loading = 'eager' -%}
                     {%- assign img_fetchpriority = 'high' -%}
                   {%- endif -%}
@@ -57,6 +68,7 @@
               {%- endcase -%}
             </div>
           </div>
+          {%- assign is_first_slide = false -%}
         {%- endfor -%}
       </div>
     </div>
@@ -115,6 +127,7 @@
         var swiper = new Swiper(swiperEl, {
           slidesPerView: 1,
           spaceBetween: 0,
+          autoHeight: true,
           loop: mediaCount > 1,
           speed: 450,
           pagination: paginationEl
@@ -135,6 +148,7 @@
 
         if (toggleBtn) {
           var setPausedState = function (isPaused) {
+            root.classList.toggle('is-paused', isPaused);
             toggleBtn.dataset.paused = isPaused ? 'true' : 'false';
             toggleBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
             toggleBtn.setAttribute(
@@ -165,8 +179,23 @@
       });
     }
 
-    var galleryEl = document.getElementById('BundleMediaGallery-{{ section.id }}');
-    initBundleGallery(galleryEl);
+    function bootGallery() {
+      var galleryEl = document.getElementById('BundleMediaGallery-{{ section.id }}');
+      if (!galleryEl) return;
+      if (typeof window.nwWhenSwiperReady === 'function') {
+        initBundleGallery(galleryEl);
+      } else {
+        window.addEventListener('load', function () {
+          initBundleGallery(galleryEl);
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootGallery);
+    } else {
+      bootGallery();
+    }
 
     document.addEventListener('shopify:section:load', function (event) {
       if (event.detail && event.detail.sectionId === '{{ section.id }}') {

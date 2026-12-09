@@ -2,7 +2,6 @@
 .bundle-pdp-gallery {
   position: relative;
   width: 100%;
-  border-radius: 12px;
   overflow: hidden;
   background-color: #f6f6f6;
   font-family: var(--nw-pdp-font, inherit);
@@ -10,7 +9,7 @@
 
 .bundle-pdp-gallery .swiper {
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .bundle-pdp-gallery .swiper-slide {
@@ -18,6 +17,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  height: auto;
 }
 
 .bundle-pdp-gallery__media {
@@ -31,7 +31,6 @@
   height: auto;
   display: block;
   object-fit: cover;
-  border-radius: 12px;
 }
 
 .bundle-pdp-gallery__controls {
@@ -51,11 +50,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 10px 12px;
   border-radius: 999px;
-  background: rgba(18, 18, 18, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: #6F7678;
 }
 
 .bundle-pdp-gallery__pagination .swiper-pagination-bullet {
@@ -70,29 +67,53 @@
 }
 
 .bundle-pdp-gallery__pagination .swiper-pagination-bullet-active {
-  width: 22px;
+    position: relative;
+    width: 43px;
+    background: #ffffff73;
+    overflow: hidden;
+}
+
+.bundle-pdp-gallery__pagination .swiper-pagination-bullet-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: #ffffff;
+  border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: bundleGalleryProgress 4s linear forwards;
+}
+
+.bundle-pdp-gallery.is-paused .bundle-pdp-gallery__pagination .swiper-pagination-bullet-active::after {
+  animation-play-state: paused;
+}
+
+@keyframes bundleGalleryProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .bundle-pdp-gallery__toggle {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(18, 18, 18, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: #6F7678;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .bundle-pdp-gallery__toggle:hover {
-  background: rgba(18, 18, 18, 0.75);
+  opacity: 0.9;
 }
 
 .bundle-pdp-gallery__icon {
