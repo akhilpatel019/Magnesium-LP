@@ -16,46 +16,87 @@
           "type": "trust_badges",
           "settings": {}
         },
-        "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
-        "variant_picker": {
-          "type": "variant_picker",
+        "bundle_title_zDgVTp": {
+          "type": "bundle_title",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "reviews_count": "",
+            "reviews_label": "Reviews",
+            "reviews_link": "",
+            "badge_text": "#1 Rated"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "kit_selector_WXwrGK": {
+          "type": "kit_selector",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true,
-            "show_physical_stores": true
+            "step_title": "1. Your kit.",
+            "step_subtitle": "Which one is right for you?"
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
+        "free_gifts_yhfyhJ": {
+          "type": "free_gifts",
+          "settings": {
+            "step_title": "2. Free Gifts.",
+            "step_subtitle": "Worth £60, in both kits.",
+            "free_label": "FREE"
+          }
+        },
+        "product_addons_LxwQcN": {
+          "type": "product_addons",
+          "settings": {
+            "step_title": "3. Add Ons.",
+            "step_subtitle": "",
+            "add_label": "+ ADD",
+            "added_label": "ADDED"
+          }
+        },
+        "countdown_shipping_VG4VVe": {
+          "type": "countdown_shipping",
+          "settings": {
+            "heading": "SUMMER SALE ENDS SOON",
+            "hours": 3,
+            "minutes": 4,
+            "seconds": 8,
+            "standard_shipping": "Free standard shipping, arrives Mon 28 Sept to Fri 2 Oct",
+            "express_shipping": "Express, arrives Sat 26 Sept",
+            "refill_note": "Blades refill every 6 weeks for £19.99, so your shave stays sharp. Change or cancel anytime."
+          }
+        },
+        "bundle_buy_buttons_wArke9": {
+          "type": "bundle_buy_buttons",
+          "settings": {
+            "button_label": "ADD TO CART",
+            "adding_label": "ADDING..."
+          }
+        },
+        "trust_icons_PyCHrA": {
+          "type": "trust_icons",
+          "settings": {
+            "icon_1": "shopify://shop_images/Image.svg",
+            "label_1": "Free shipping",
+            "icon_2": "shopify://shop_images/bx_check-shield.svg",
+            "label_2": "60 day risk free trial",
+            "icon_3": "shopify://shop_images/ic_outline-https.svg",
+            "label_3": "Secure checkout"
+          }
+        },
+        "warranty_box_MrgbQc": {
+          "type": "warranty_box",
+          "settings": {
+            "heading": "Lifetime warranty",
+            "text": "Every TrimPod comes with a 1-year warranty, extended for life while your blade refill plan is active."
+          }
         }
       },
       "block_order": [
         "trust_badges_xckTmL",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description"
+        "bundle_title_zDgVTp",
+        "kit_selector_WXwrGK",
+        "free_gifts_yhfyhJ",
+        "product_addons_LxwQcN",
+        "countdown_shipping_VG4VVe",
+        "bundle_buy_buttons_wArke9",
+        "trust_icons_PyCHrA",
+        "warranty_box_MrgbQc"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -66,7 +107,7 @@
         "gallery_layout": "dots_slider",
         "mobile_thumbnails": "hide",
         "media_position": "left",
-        "image_zoom": "lightbox",
+        "image_zoom": "none",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,

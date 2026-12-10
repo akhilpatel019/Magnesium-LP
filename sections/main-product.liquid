@@ -127,6 +127,978 @@
               {%- case block.type -%}
                 {%- when '@app' -%}
                   {% render block %}
+                {%- when 'bundle_title' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  {%- assign avatars = product.metafields.custom.users_avatar.value -%}
+                  {%- assign rating_val = product.metafields.custom.product_rating.value.rating | default: 5 | plus: 0 -%}
+                  {%- assign raw_reviews = product.metafields.custom.product_reviews.value | default: block.settings.reviews_count -%}
+                  {%- assign reviews_int = raw_reviews | plus: 0 -%}
+                  {%- if reviews_int >= 1000 -%}
+                    {%- assign thousands = reviews_int | divided_by: 1000 -%}
+                    {%- assign remainder = reviews_int | modulo: 1000 -%}
+                    {%- assign rem_str = remainder | append: '' -%}
+                    {%- if remainder < 10 -%}
+                      {%- assign rem_str = '00' | append: remainder -%}
+                    {%- elsif remainder < 100 -%}
+                      {%- assign rem_str = '0' | append: remainder -%}
+                    {%- endif -%}
+                    {%- assign formatted_reviews = thousands | append: ',' | append: rem_str -%}
+                  {%- else -%}
+                    {%- assign formatted_reviews = raw_reviews -%}
+                  {%- endif -%}
+                  <div class="bundle-pdp-title" {{ block.shopify_attributes }}>
+                    <div class="bundle-pdp-rating">
+                      {%- if avatars != blank -%}
+                        <div class="bundle-pdp-rating__avatars">
+                          {%- for avatar in avatars -%}
+                            {{
+                              avatar
+                              | image_url: width: 64
+                              | image_tag: loading: 'lazy', width: 26, height: 26, class: 'bundle-pdp-rating__avatar', alt: ''
+                            }}
+                          {%- endfor -%}
+                        </div>
+                      {%- endif -%}
+                      <div class="bundle-pdp-rating__stars" aria-label="{{ rating_val }} out of 5 stars">
+                        {%- for i in (1..5) -%}
+                          {%- assign is_filled = false -%}
+                          {%- if rating_val >= i -%}
+                            {%- assign is_filled = true -%}
+                          {%- endif -%}
+                          <img
+                            src="{{ 'pdp-star-svg-icon.svg' | asset_url }}"
+                            alt=""
+                            width="16"
+                            height="16"
+                            class="bundle-pdp-rating__star{% unless is_filled %} bundle-pdp-rating__star--empty{% endunless %}"
+                          >
+                        {%- endfor -%}
+                      </div>
+                      {%- if raw_reviews != blank -%}
+                        <span class="bundle-pdp-rating__divider" aria-hidden="true">|</span>
+                        {%- if block.settings.reviews_link != blank -%}
+                          <a href="{{ block.settings.reviews_link }}" class="bundle-pdp-rating__reviews">
+                            {{ formatted_reviews }} {{ block.settings.reviews_label | escape }}
+                          </a>
+                        {%- else -%}
+                          <span class="bundle-pdp-rating__reviews">
+                            {{ formatted_reviews }} {{ block.settings.reviews_label | escape }}
+                          </span>
+                        {%- endif -%}
+                      {%- endif -%}
+                      {%- if block.settings.badge_text != blank -%}
+                        <span class="bundle-pdp-rating__divider" aria-hidden="true">|</span>
+                        <span class="bundle-pdp-rating__badge">{{ block.settings.badge_text | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                    <h1 class="bundle-pdp-title__heading">{{ product.title | escape }}</h1>
+                  </div>
+                {%- when 'kit_selector' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  {%- assign current_variant = product.selected_or_first_available_variant -%}
+                  <div
+                    id="KitSelector-{{ section.id }}"
+                    class="bundle-pdp-kit"
+                    data-section-id="{{ section.id }}"
+                    data-product-form-id="{{ product_form_id }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    {%- if block.settings.step_title != blank or block.settings.step_subtitle != blank -%}
+                      <div class="bundle-pdp-step-heading">
+                        {%- if block.settings.step_title != blank -%}
+                          <span class="bundle-pdp-step-heading__title">{{ block.settings.step_title | escape }}</span>
+                        {%- endif -%}
+                        {%- if block.settings.step_subtitle != blank -%}
+                          <span class="bundle-pdp-step-heading__subtitle">{{ block.settings.step_subtitle | escape }}</span>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+
+                    <div class="bundle-pdp-kit__list" role="radiogroup" aria-label="{{ block.settings.step_title | default: 'Select kit' | escape }}">
+                      {%- for variant in product.variants -%}
+                        {%- assign is_selected = false -%}
+                        {%- if variant.id == current_variant.id -%}
+                          {%- assign is_selected = true -%}
+                        {%- endif -%}
+                        {%- assign kit_badge = variant.metafields.custom.kit_badge.value -%}
+                        {%- assign kit_features_raw = variant.metafields.custom.kit_features.value -%}
+                        {%- assign kit_image = variant.featured_image | default: product.featured_image -%}
+                        <button
+                          type="button"
+                          class="bundle-pdp-kit__card{% if is_selected %} is-selected{% endif %}{% unless variant.available %} is-sold-out{% endunless %}"
+                          role="radio"
+                          aria-checked="{% if is_selected %}true{% else %}false{% endif %}"
+                          data-variant-id="{{ variant.id }}"
+                          data-variant-price="{{ variant.price }}"
+                          data-variant-compare-price="{{ variant.compare_at_price | default: variant.price }}"
+                          data-variant-available="{{ variant.available }}"
+                          {% unless variant.available %}disabled{% endunless %}
+                        >
+                          {%- if kit_badge != blank -%}
+                            <span class="bundle-pdp-kit__badge">{{ kit_badge | escape }}</span>
+                          {%- endif -%}
+
+                          <div class="bundle-pdp-kit__media">
+                            {%- if kit_image != blank -%}
+                              {{
+                                kit_image
+                                | image_url: width: 160
+                                | image_tag: loading: 'lazy', width: 56, height: 56, class: 'bundle-pdp-kit__img', alt: variant.title | escape
+                              }}
+                            {%- endif -%}
+                          </div>
+
+                          <div class="bundle-pdp-kit__body">
+                            <span class="bundle-pdp-kit__title">{{ variant.title | escape }}</span>
+                            {%- if kit_features_raw != blank -%}
+                              {%- assign kit_features = kit_features_raw | newline_to_br | split: '<br />' -%}
+                              <ul class="bundle-pdp-kit__features">
+                                {%- for feature in kit_features -%}
+                                  {%- assign clean_feature = feature | strip -%}
+                                  {%- if clean_feature != blank -%}
+                                    <li class="bundle-pdp-kit__feature">
+                                      <img
+                                        src="{{ 'pdp-check-mark-icon.svg' | asset_url }}"
+                                        alt=""
+                                        width="14"
+                                        height="14"
+                                        class="bundle-pdp-kit__check"
+                                      >
+                                      <span>{{ clean_feature | escape }}</span>
+                                    </li>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </div>
+
+                          <div class="bundle-pdp-kit__prices">
+                            {%- if variant.compare_at_price > variant.price -%}
+                              <s class="bundle-pdp-kit__compare">{{ variant.compare_at_price | money }}</s>
+                            {%- endif -%}
+                            <span class="bundle-pdp-kit__price">{{ variant.price | money }}</span>
+                          </div>
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+
+                  <script>
+                    (function () {
+                      function initKitSelector(root) {
+                        if (!root || root.dataset.initialized === 'true') return;
+                        root.dataset.initialized = 'true';
+
+                        var cards = root.querySelectorAll('.bundle-pdp-kit__card');
+                        var formId = root.dataset.productFormId;
+
+                        cards.forEach(function (card) {
+                          card.addEventListener('click', function () {
+                            var variantId = card.dataset.variantId;
+                            if (!variantId) return;
+
+                            cards.forEach(function (c) {
+                              var active = c === card;
+                              c.classList.toggle('is-selected', active);
+                              c.setAttribute('aria-checked', active ? 'true' : 'false');
+                            });
+
+                            var form = formId ? document.getElementById(formId) : null;
+                            if (form) {
+                              var idInput = form.querySelector('input[name="id"]');
+                              if (idInput) {
+                                idInput.value = variantId;
+                                idInput.dispatchEvent(new Event('change', { bubbles: true }));
+                              }
+                            }
+
+                            var installmentForm = document.getElementById('product-form-installment-{{ section.id }}');
+                            if (installmentForm) {
+                              var instInput = installmentForm.querySelector('input[name="id"]');
+                              if (instInput) instInput.value = variantId;
+                            }
+
+                            if (window.history && window.history.replaceState) {
+                              var url = new URL(window.location.href);
+                              url.searchParams.set('variant', variantId);
+                              window.history.replaceState({}, '', url.toString());
+                            }
+
+                            document.dispatchEvent(
+                              new CustomEvent('bundle:kit-changed', {
+                                detail: {
+                                  sectionId: root.dataset.sectionId,
+                                  variantId: variantId,
+                                  price: parseInt(card.dataset.variantPrice || '0', 10),
+                                  comparePrice: parseInt(card.dataset.variantComparePrice || '0', 10),
+                                },
+                              })
+                            );
+                          });
+                        });
+                      }
+
+                      var el = document.getElementById('KitSelector-{{ section.id }}');
+                      initKitSelector(el);
+
+                      document.addEventListener('shopify:section:load', function (event) {
+                        if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+                          var reloaded = document.getElementById('KitSelector-{{ section.id }}');
+                          if (reloaded) {
+                            reloaded.dataset.initialized = 'false';
+                            initKitSelector(reloaded);
+                          }
+                        }
+                      });
+                    })();
+                  </script>
+                {%- when 'free_gifts' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  {%- assign free_gifts = product.metafields.custom.free_gifts.value -%}
+                  {%- if free_gifts != blank -%}
+                    <div
+                      id="FreeGifts-{{ section.id }}"
+                      class="bundle-pdp-gifts"
+                      data-section-id="{{ section.id }}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- if block.settings.step_title != blank or block.settings.step_subtitle != blank -%}
+                        <div class="bundle-pdp-step-heading">
+                          {%- if block.settings.step_title != blank -%}
+                            <span class="bundle-pdp-step-heading__title">{{ block.settings.step_title | escape }}</span>
+                          {%- endif -%}
+                          {%- if block.settings.step_subtitle != blank -%}
+                            <span class="bundle-pdp-step-heading__subtitle">{{ block.settings.step_subtitle | escape }}</span>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+
+                      <div class="bundle-pdp-gifts__wrap">
+                        <div class="bundle-pdp-gifts__grid">
+                          {%- for gift in free_gifts -%}
+                            {%- assign gift_variant = gift.selected_or_first_available_variant -%}
+                            {%- assign gift_compare = gift_variant.compare_at_price | default: gift.compare_at_price_max -%}
+                            <button
+                              type="button"
+                              class="bundle-pdp-gifts__card is-selected"
+                              aria-pressed="true"
+                              data-gift-variant-id="{{ gift_variant.id }}"
+                              data-gift-compare-price="{{ gift_compare | default: 0 }}"
+                            >
+                              <span class="bundle-pdp-gifts__checkbox" aria-hidden="true">
+                                <img
+                                  src="{{ 'pdp-check-mark-icon.svg' | asset_url }}"
+                                  alt=""
+                                  width="12"
+                                  height="12"
+                                  class="bundle-pdp-gifts__check-icon"
+                                >
+                              </span>
+
+                              <div class="bundle-pdp-gifts__media">
+                                {%- if gift.featured_image != blank -%}
+                                  {{
+                                    gift.featured_image
+                                    | image_url: width: 160
+                                    | image_tag: loading: 'lazy', width: 56, height: 56, class: 'bundle-pdp-gifts__img', alt: gift.title | escape
+                                  }}
+                                {%- endif -%}
+                              </div>
+
+                              <span class="bundle-pdp-gifts__title">{{ gift.title | escape }}</span>
+
+                              <div class="bundle-pdp-gifts__price-row">
+                                {%- if gift_compare > 0 -%}
+                                  <s class="bundle-pdp-gifts__compare">{{ gift_compare | money_without_trailing_zeros }}</s>
+                                {%- endif -%}
+                                <span class="bundle-pdp-gifts__free">{{ block.settings.free_label | default: 'FREE' | escape }}</span>
+                              </div>
+                            </button>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    </div>
+
+                    <script>
+                      (function () {
+                        function initFreeGifts(root) {
+                          if (!root || root.dataset.initialized === 'true') return;
+                          root.dataset.initialized = 'true';
+
+                          var cards = root.querySelectorAll('.bundle-pdp-gifts__card');
+
+                          function emitGiftsChange() {
+                            var selectedIds = [];
+                            var totalCompare = 0;
+                            cards.forEach(function (c) {
+                              if (c.classList.contains('is-selected')) {
+                                if (c.dataset.giftVariantId) selectedIds.push(c.dataset.giftVariantId);
+                                totalCompare += parseInt(c.dataset.giftComparePrice || '0', 10);
+                              }
+                            });
+                            document.dispatchEvent(
+                              new CustomEvent('bundle:gifts-changed', {
+                                detail: {
+                                  sectionId: root.dataset.sectionId,
+                                  variantIds: selectedIds,
+                                  comparePrice: totalCompare,
+                                },
+                              })
+                            );
+                          }
+
+                          cards.forEach(function (card) {
+                            card.addEventListener('click', function () {
+                              var nextSelected = !card.classList.contains('is-selected');
+                              card.classList.toggle('is-selected', nextSelected);
+                              card.setAttribute('aria-pressed', nextSelected ? 'true' : 'false');
+                              emitGiftsChange();
+                            });
+                          });
+                        }
+
+                        var el = document.getElementById('FreeGifts-{{ section.id }}');
+                        initFreeGifts(el);
+
+                        document.addEventListener('shopify:section:load', function (event) {
+                          if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+                            var reloaded = document.getElementById('FreeGifts-{{ section.id }}');
+                            if (reloaded) {
+                              reloaded.dataset.initialized = 'false';
+                              initFreeGifts(reloaded);
+                            }
+                          }
+                        });
+                      })();
+                    </script>
+                  {%- endif -%}
+                {%- when 'product_addons' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  {%- assign addon_products = product.metafields.custom.add_on_products.value -%}
+                  {%- if addon_products != blank -%}
+                    <div
+                      id="ProductAddons-{{ section.id }}"
+                      class="bundle-pdp-addons"
+                      data-section-id="{{ section.id }}"
+                      data-add-label="{{ block.settings.add_label | default: '+ ADD' | escape }}"
+                      data-added-label="{{ block.settings.added_label | default: 'ADDED' | escape }}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- if block.settings.step_title != blank or block.settings.step_subtitle != blank -%}
+                        <div class="bundle-pdp-step-heading">
+                          {%- if block.settings.step_title != blank -%}
+                            <span class="bundle-pdp-step-heading__title">{{ block.settings.step_title | escape }}</span>
+                          {%- endif -%}
+                          {%- if block.settings.step_subtitle != blank -%}
+                            <span class="bundle-pdp-step-heading__subtitle">{{ block.settings.step_subtitle | escape }}</span>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+
+                      <div class="bundle-pdp-addons__list">
+                        {%- for addon in addon_products -%}
+                          {%- assign addon_variant = addon.selected_or_first_available_variant -%}
+                          {%- assign addon_price = addon_variant.price | default: addon.price -%}
+                          {%- assign addon_compare = addon_variant.compare_at_price | default: addon.compare_at_price_max -%}
+                          <div
+                            class="bundle-pdp-addons__card{% unless addon_variant.available %} is-sold-out{% endunless %}"
+                            data-addon-variant-id="{{ addon_variant.id }}"
+                            data-addon-price="{{ addon_price | default: 0 }}"
+                            data-addon-compare-price="{{ addon_compare | default: addon_price | default: 0 }}"
+                          >
+                            <div class="bundle-pdp-addons__media">
+                              {%- if addon.featured_image != blank -%}
+                                {{
+                                  addon.featured_image
+                                  | image_url: width: 160
+                                  | image_tag: loading: 'lazy', width: 56, height: 56, class: 'bundle-pdp-addons__img', alt: addon.title | escape
+                                }}
+                              {%- endif -%}
+                            </div>
+
+                            <div class="bundle-pdp-addons__body">
+                              <span class="bundle-pdp-addons__title">{{ addon.title | escape }}</span>
+                              {%- if addon.description != blank -%}
+                                <p class="bundle-pdp-addons__desc">{{ addon.description | strip_html | truncate: 110 | escape }}</p>
+                              {%- endif -%}
+                            </div>
+
+                            <div class="bundle-pdp-addons__actions">
+                              <div class="bundle-pdp-addons__prices">
+                                {%- if addon_compare > addon_price -%}
+                                  <s class="bundle-pdp-addons__compare">{{ addon_compare | money }}</s>
+                                {%- endif -%}
+                                <span class="bundle-pdp-addons__price">{{ addon_price | money }}</span>
+                              </div>
+                              <button
+                                type="button"
+                                class="bundle-pdp-addons__btn"
+                                aria-pressed="false"
+                                {% unless addon_variant.available %}disabled{% endunless %}
+                              >
+                                <span class="bundle-pdp-addons__btn-text">
+                                  {%- if addon_variant.available -%}
+                                    {{ block.settings.add_label | default: '+ ADD' | escape }}
+                                  {%- else -%}
+                                    {{ 'products.product.sold_out' | t }}
+                                  {%- endif -%}
+                                </span>
+                              </button>
+                            </div>
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+
+                    <script>
+                      (function () {
+                        function initProductAddons(root) {
+                          if (!root || root.dataset.initialized === 'true') return;
+                          root.dataset.initialized = 'true';
+
+                          var addLabel = root.dataset.addLabel || '+ ADD';
+                          var addedLabel = root.dataset.addedLabel || 'ADDED';
+                          var cards = root.querySelectorAll('.bundle-pdp-addons__card');
+
+                          function emitAddonsChange() {
+                            var selectedIds = [];
+                            var totalPrice = 0;
+                            var totalCompare = 0;
+                            cards.forEach(function (card) {
+                              if (card.classList.contains('is-selected')) {
+                                if (card.dataset.addonVariantId) selectedIds.push(card.dataset.addonVariantId);
+                                totalPrice += parseInt(card.dataset.addonPrice || '0', 10);
+                                totalCompare += parseInt(card.dataset.addonComparePrice || '0', 10);
+                              }
+                            });
+                            document.dispatchEvent(
+                              new CustomEvent('bundle:addons-changed', {
+                                detail: {
+                                  sectionId: root.dataset.sectionId,
+                                  variantIds: selectedIds,
+                                  price: totalPrice,
+                                  comparePrice: totalCompare,
+                                },
+                              })
+                            );
+                          }
+
+                          cards.forEach(function (card) {
+                            var btn = card.querySelector('.bundle-pdp-addons__btn');
+                            var btnText = card.querySelector('.bundle-pdp-addons__btn-text');
+                            if (!btn || btn.disabled) return;
+
+                            btn.addEventListener('click', function () {
+                              var nextSelected = !card.classList.contains('is-selected');
+                              card.classList.toggle('is-selected', nextSelected);
+                              btn.setAttribute('aria-pressed', nextSelected ? 'true' : 'false');
+                              if (btnText) {
+                                btnText.textContent = nextSelected ? '✓ ' + addedLabel : addLabel;
+                              }
+                              emitAddonsChange();
+                            });
+                          });
+                        }
+
+                        var el = document.getElementById('ProductAddons-{{ section.id }}');
+                        initProductAddons(el);
+
+                        document.addEventListener('shopify:section:load', function (event) {
+                          if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+                            var reloaded = document.getElementById('ProductAddons-{{ section.id }}');
+                            if (reloaded) {
+                              reloaded.dataset.initialized = 'false';
+                              initProductAddons(reloaded);
+                            }
+                          }
+                        });
+                      })();
+                    </script>
+                  {%- endif -%}
+                {%- when 'bundle_buy_buttons' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  {%- assign current_variant = product.selected_or_first_available_variant -%}
+                  <div
+                    id="BundleBuyButtons-{{ section.id }}"
+                    class="bundle-pdp-cta"
+                    data-section-id="{{ section.id }}"
+                    data-variant-id="{{ current_variant.id }}"
+                    data-variant-price="{{ current_variant.price | default: 0 }}"
+                    data-variant-compare-price="{{ current_variant.compare_at_price | default: current_variant.price | default: 0 }}"
+                    data-money-format="{{ shop.money_format | escape }}"
+                    data-button-label="{{ block.settings.button_label | default: 'ADD TO CART' | escape }}"
+                    data-adding-label="{{ block.settings.adding_label | default: 'ADDING...' | escape }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    <button
+                      type="button"
+                      class="bundle-pdp-cta__btn"
+                      {% unless current_variant.available %}disabled{% endunless %}
+                    >
+                      <span class="bundle-pdp-cta__label">
+                        {%- if current_variant.available -%}
+                          {{ block.settings.button_label | default: 'ADD TO CART' | escape }}
+                        {%- else -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- endif -%}
+                      </span>
+                      <span class="bundle-pdp-cta__sep" aria-hidden="true">|</span>
+                      <span class="bundle-pdp-cta__prices">
+                        <span class="bundle-pdp-cta__price" data-cta-price>{{ current_variant.price | money }}</span>
+                        <s
+                          class="bundle-pdp-cta__compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}"
+                          data-cta-compare
+                        >
+                          {%- if current_variant.compare_at_price > current_variant.price -%}
+                            {{ current_variant.compare_at_price | money }}
+                          {%- endif -%}
+                        </s>
+                      </span>
+                    </button>
+                    <div class="bundle-pdp-cta__error hidden" role="alert" data-cta-error></div>
+                  </div>
+
+                  <script>
+                    (function () {
+                      function formatMoneyCents(cents, format) {
+                        if (typeof cents === 'string') cents = cents.replace('.', '');
+                        var value = '';
+                        var placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+                        var formatString = format || '${{amount}}';
+
+                        function formatWithDelimiters(number, precision, thousands, decimal) {
+                          precision = typeof precision === 'number' ? precision : 2;
+                          thousands = typeof thousands === 'string' ? thousands : ',';
+                          decimal = typeof decimal === 'string' ? decimal : '.';
+                          if (isNaN(number) || number == null) return '0';
+                          number = (number / 100.0).toFixed(precision);
+                          var parts = number.split('.');
+                          var dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands);
+                          var centsPart = parts[1] ? decimal + parts[1] : '';
+                          return dollars + centsPart;
+                        }
+
+                        var match = formatString.match(placeholderRegex);
+                        if (!match) return formatWithDelimiters(cents, 2);
+
+                        switch (match[1]) {
+                          case 'amount':
+                            value = formatWithDelimiters(cents, 2);
+                            break;
+                          case 'amount_no_decimals':
+                            value = formatWithDelimiters(cents, 0);
+                            break;
+                          case 'amount_with_comma_separator':
+                            value = formatWithDelimiters(cents, 2, '.', ',');
+                            break;
+                          case 'amount_no_decimals_with_comma_separator':
+                            value = formatWithDelimiters(cents, 0, '.', ',');
+                            break;
+                          default:
+                            value = formatWithDelimiters(cents, 2);
+                        }
+
+                        return formatString.replace(placeholderRegex, value);
+                      }
+
+                      function initBundleBuyButtons(root) {
+                        if (!root || root.dataset.initialized === 'true') return;
+                        root.dataset.initialized = 'true';
+
+                        var sectionId = root.dataset.sectionId;
+                        var moneyFormat = root.dataset.moneyFormat || '${{amount}}';
+                        var buttonLabel = root.dataset.buttonLabel || 'ADD TO CART';
+                        var addingLabel = root.dataset.addingLabel || 'ADDING...';
+                        var btn = root.querySelector('.bundle-pdp-cta__btn');
+                        var labelEl = root.querySelector('.bundle-pdp-cta__label');
+                        var priceEl = root.querySelector('[data-cta-price]');
+                        var compareEl = root.querySelector('[data-cta-compare]');
+                        var errorEl = root.querySelector('[data-cta-error]');
+
+                        function getTotalsFromDom() {
+                          var kitRoot = document.getElementById('KitSelector-' + sectionId);
+                          var selectedKit = kitRoot ? kitRoot.querySelector('.bundle-pdp-kit__card.is-selected') : null;
+                          var kitId = selectedKit ? selectedKit.dataset.variantId : root.dataset.variantId;
+                          var kitPrice = selectedKit
+                            ? parseInt(selectedKit.dataset.variantPrice || '0', 10)
+                            : parseInt(root.dataset.variantPrice || '0', 10);
+                          var kitCompare = selectedKit
+                            ? parseInt(selectedKit.dataset.variantComparePrice || '0', 10)
+                            : parseInt(root.dataset.variantComparePrice || '0', 10);
+
+                          var addonsRoot = document.getElementById('ProductAddons-' + sectionId);
+                          var addonPrice = 0;
+                          var addonCompare = 0;
+                          var addonIds = [];
+                          if (addonsRoot) {
+                            addonsRoot.querySelectorAll('.bundle-pdp-addons__card.is-selected').forEach(function (card) {
+                              if (card.dataset.addonVariantId) addonIds.push(card.dataset.addonVariantId);
+                              addonPrice += parseInt(card.dataset.addonPrice || '0', 10);
+                              addonCompare += parseInt(card.dataset.addonComparePrice || '0', 10);
+                            });
+                          }
+
+                          var giftsRoot = document.getElementById('FreeGifts-' + sectionId);
+                          var giftIds = [];
+                          if (giftsRoot) {
+                            giftsRoot.querySelectorAll('.bundle-pdp-gifts__card.is-selected').forEach(function (card) {
+                              if (card.dataset.giftVariantId) giftIds.push(card.dataset.giftVariantId);
+                            });
+                          }
+
+                          return {
+                            kitId: kitId,
+                            giftIds: giftIds,
+                            addonIds: addonIds,
+                            totalPrice: kitPrice + addonPrice,
+                            totalCompare: kitCompare + addonCompare,
+                          };
+                        }
+
+                        function updatePrices() {
+                          var totals = getTotalsFromDom();
+                          if (priceEl) {
+                            priceEl.textContent = formatMoneyCents(totals.totalPrice, moneyFormat);
+                          }
+                          if (compareEl) {
+                            if (totals.totalCompare > totals.totalPrice) {
+                              compareEl.textContent = formatMoneyCents(totals.totalCompare, moneyFormat);
+                              compareEl.classList.remove('hidden');
+                            } else {
+                              compareEl.classList.add('hidden');
+                            }
+                          }
+                        }
+
+                        document.addEventListener('bundle:kit-changed', function (e) {
+                          if (!e.detail || e.detail.sectionId === sectionId) updatePrices();
+                        });
+                        document.addEventListener('bundle:addons-changed', function (e) {
+                          if (!e.detail || e.detail.sectionId === sectionId) updatePrices();
+                        });
+
+                        updatePrices();
+
+                        if (btn) {
+                          btn.addEventListener('click', function () {
+                            if (btn.disabled || btn.classList.contains('is-loading')) return;
+
+                            var totals = getTotalsFromDom();
+                            if (!totals.kitId) return;
+
+                            var items = [{ id: Number(totals.kitId), quantity: 1 }];
+                            totals.giftIds.forEach(function (id) {
+                              items.push({ id: Number(id), quantity: 1 });
+                            });
+                            totals.addonIds.forEach(function (id) {
+                              items.push({ id: Number(id), quantity: 1 });
+                            });
+
+                            if (errorEl) {
+                              errorEl.textContent = '';
+                              errorEl.classList.add('hidden');
+                            }
+                            btn.classList.add('is-loading');
+                            btn.disabled = true;
+                            if (labelEl) labelEl.textContent = addingLabel;
+
+                            var cart =
+                              document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+                            var payload = { items: items };
+                            if (cart && typeof cart.getSectionsToRender === 'function') {
+                              payload.sections = cart.getSectionsToRender().map(function (s) {
+                                return s.id;
+                              });
+                              payload.sections_url = window.location.pathname;
+                            }
+
+                            var rootUrl = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+
+                            fetch(rootUrl + 'cart/add.js', {
+                              method: 'POST',
+                              headers: {
+                                'Content-Type': 'application/json',
+                                Accept: 'application/json',
+                              },
+                              body: JSON.stringify(payload),
+                            })
+                              .then(function (res) {
+                                return res.json().then(function (data) {
+                                  if (!res.ok) throw data;
+                                  return data;
+                                });
+                              })
+                              .then(function (data) {
+                                if (cart && typeof cart.renderContents === 'function') {
+                                  if (cart.classList.contains('is-empty')) {
+                                    cart.classList.remove('is-empty');
+                                  }
+                                  cart.renderContents(data);
+                                } else {
+                                  window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+                                }
+                              })
+                              .catch(function (err) {
+                                if (errorEl) {
+                                  errorEl.textContent =
+                                    (err && (err.description || err.message)) ||
+                                    'Could not add items to cart. Please try again.';
+                                  errorEl.classList.remove('hidden');
+                                }
+                              })
+                              .finally(function () {
+                                btn.classList.remove('is-loading');
+                                btn.disabled = false;
+                                if (labelEl) labelEl.textContent = buttonLabel;
+                              });
+                          });
+                        }
+                      }
+
+                      var el = document.getElementById('BundleBuyButtons-{{ section.id }}');
+                      initBundleBuyButtons(el);
+
+                      document.addEventListener('shopify:section:load', function (event) {
+                        if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+                          var reloaded = document.getElementById('BundleBuyButtons-{{ section.id }}');
+                          if (reloaded) {
+                            reloaded.dataset.initialized = 'false';
+                            initBundleBuyButtons(reloaded);
+                          }
+                        }
+                      });
+                    })();
+                  </script>
+                {%- when 'countdown_shipping' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  {%- assign cd_hours = block.settings.hours | default: 3 | plus: 0 -%}
+                  {%- assign cd_minutes = block.settings.minutes | default: 4 | plus: 0 -%}
+                  {%- assign cd_seconds = block.settings.seconds | default: 8 | plus: 0 -%}
+                  {%- capture cd_hrs_str -%}{% if cd_hours < 10 %}0{% endif %}{{ cd_hours }}{%- endcapture -%}
+                  {%- capture cd_min_str -%}{% if cd_minutes < 10 %}0{% endif %}{{ cd_minutes }}{%- endcapture -%}
+                  {%- capture cd_sec_str -%}{% if cd_seconds < 10 %}0{% endif %}{{ cd_seconds }}{%- endcapture -%}
+                  <div
+                    id="CountdownShipping-{{ section.id }}"
+                    class="bundle-pdp-countdown"
+                    data-section-id="{{ section.id }}"
+                    data-hours="{{ cd_hours }}"
+                    data-minutes="{{ cd_minutes }}"
+                    data-seconds="{{ cd_seconds }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    <div class="bundle-pdp-countdown__card">
+                      {%- if block.settings.heading != blank -%}
+                        <div class="bundle-pdp-countdown__heading">{{ block.settings.heading | escape }}</div>
+                      {%- endif -%}
+
+                      <div class="bundle-pdp-countdown__timer" role="timer" aria-live="off">
+                        <div class="bundle-pdp-countdown__unit">
+                          <span class="bundle-pdp-countdown__val" data-cd-hrs>{{ cd_hrs_str }}</span>
+                          <span class="bundle-pdp-countdown__lbl">HRS</span>
+                        </div>
+                        <span class="bundle-pdp-countdown__colon" aria-hidden="true">:</span>
+                        <div class="bundle-pdp-countdown__unit">
+                          <span class="bundle-pdp-countdown__val" data-cd-min>{{ cd_min_str }}</span>
+                          <span class="bundle-pdp-countdown__lbl">MIN</span>
+                        </div>
+                        <span class="bundle-pdp-countdown__colon" aria-hidden="true">:</span>
+                        <div class="bundle-pdp-countdown__unit">
+                          <span class="bundle-pdp-countdown__val" data-cd-sec>{{ cd_sec_str }}</span>
+                          <span class="bundle-pdp-countdown__lbl">SEC</span>
+                        </div>
+                      </div>
+
+                      {%- if block.settings.standard_shipping != blank or block.settings.express_shipping != blank -%}
+                        <div class="bundle-pdp-countdown__shipping">
+                          {%- if block.settings.standard_shipping != blank -%}
+                            <div class="bundle-pdp-countdown__ship-row">
+                              <img
+                                src="{{ 'pdp-truck-icon.svg' | asset_url }}"
+                                alt=""
+                                width="18"
+                                height="18"
+                                class="bundle-pdp-countdown__ship-icon"
+                              >
+                              <span>{{ block.settings.standard_shipping | escape }}</span>
+                            </div>
+                          {%- endif -%}
+                          {%- if block.settings.express_shipping != blank -%}
+                            <div class="bundle-pdp-countdown__ship-row">
+                              <img
+                                src="{{ 'pdp-flash-icon.svg' | asset_url }}"
+                                alt=""
+                                width="18"
+                                height="18"
+                                class="bundle-pdp-countdown__ship-icon"
+                              >
+                              <span>{{ block.settings.express_shipping | escape }}</span>
+                            </div>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    </div>
+
+                    {%- if block.settings.refill_note != blank -%}
+                      <p class="bundle-pdp-countdown__note">{{ block.settings.refill_note | escape }}</p>
+                    {%- endif -%}
+                  </div>
+
+                  <script>
+                    (function () {
+                      function initCountdown(root) {
+                        if (!root || root.dataset.initialized === 'true') return;
+                        root.dataset.initialized = 'true';
+
+                        var hrsEl = root.querySelector('[data-cd-hrs]');
+                        var minEl = root.querySelector('[data-cd-min]');
+                        var secEl = root.querySelector('[data-cd-sec]');
+                        if (!hrsEl || !minEl || !secEl) return;
+
+                        var h = parseInt(root.dataset.hours || '3', 10);
+                        var m = parseInt(root.dataset.minutes || '4', 10);
+                        var s = parseInt(root.dataset.seconds || '8', 10);
+                        var totalDuration = Math.max(1, h * 3600 + m * 60 + s) * 1000;
+                        var storageKey = 'bundle_cd_end_' + (root.dataset.sectionId || 'default');
+
+                        var endTime = null;
+                        try {
+                          var saved = window.sessionStorage.getItem(storageKey);
+                          if (saved) endTime = parseInt(saved, 10);
+                        } catch (e) {}
+
+                        if (!endTime || isNaN(endTime) || endTime <= Date.now()) {
+                          endTime = Date.now() + totalDuration;
+                          try {
+                            window.sessionStorage.setItem(storageKey, String(endTime));
+                          } catch (e) {}
+                        }
+
+                        function pad(n) {
+                          return n < 10 ? '0' + n : String(n);
+                        }
+
+                        function tick() {
+                          var diff = endTime - Date.now();
+                          if (diff <= 0) {
+                            endTime = Date.now() + totalDuration;
+                            diff = totalDuration;
+                            try {
+                              window.sessionStorage.setItem(storageKey, String(endTime));
+                            } catch (e) {}
+                          }
+                          var totalSecs = Math.floor(diff / 1000);
+                          var hh = Math.floor(totalSecs / 3600);
+                          var mm = Math.floor((totalSecs % 3600) / 60);
+                          var ss = totalSecs % 60;
+                          hrsEl.textContent = pad(hh);
+                          minEl.textContent = pad(mm);
+                          secEl.textContent = pad(ss);
+                        }
+
+                        tick();
+                        if (root._cdInterval) window.clearInterval(root._cdInterval);
+                        root._cdInterval = window.setInterval(tick, 1000);
+                      }
+
+                      var el = document.getElementById('CountdownShipping-{{ section.id }}');
+                      initCountdown(el);
+
+                      document.addEventListener('shopify:section:load', function (event) {
+                        if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+                          var reloaded = document.getElementById('CountdownShipping-{{ section.id }}');
+                          if (reloaded) {
+                            reloaded.dataset.initialized = 'false';
+                            initCountdown(reloaded);
+                          }
+                        }
+                      });
+                    })();
+                  </script>
+                {%- when 'trust_icons' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  {%- assign bottom_badges = product.metafields.custom.trust_icons.value | default: product.metafields.custom.bottom_trust_badges.value -%}
+                  <div class="bundle-pdp-trust-icons" {{ block.shopify_attributes }}>
+                    {%- if bottom_badges != blank -%}
+                      {%- for badge in bottom_badges -%}
+                        <div class="bundle-pdp-trust-icons__item">
+                          {%- if badge.icon != blank -%}
+                            <div class="bundle-pdp-trust-icons__icon">
+                              {{
+                                badge.icon
+                                | image_url: width: 64
+                                | image_tag:
+                                  loading: 'lazy',
+                                  width: 22,
+                                  height: 22,
+                                  alt: badge.title | default: '' | escape
+                              }}
+                            </div>
+                          {%- endif -%}
+                          {%- if badge.title != blank -%}
+                            <span class="bundle-pdp-trust-icons__label">{{ badge.title | escape }}</span>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    {%- else -%}
+                      {%- if block.settings.label_1 != blank -%}
+                        <div class="bundle-pdp-trust-icons__item">
+                          <div class="bundle-pdp-trust-icons__icon">
+                            {%- if block.settings.icon_1 != blank -%}
+                              {{ block.settings.icon_1 | image_url: width: 64 | image_tag: loading: 'lazy', width: 22, height: 22, alt: '' }}
+                            {%- else -%}
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                              </svg>
+                            {%- endif -%}
+                          </div>
+                          <span class="bundle-pdp-trust-icons__label">{{ block.settings.label_1 | escape }}</span>
+                        </div>
+                      {%- endif -%}
+                      {%- if block.settings.label_2 != blank -%}
+                        <div class="bundle-pdp-trust-icons__item">
+                          <div class="bundle-pdp-trust-icons__icon">
+                            {%- if block.settings.icon_2 != blank -%}
+                              {{ block.settings.icon_2 | image_url: width: 64 | image_tag: loading: 'lazy', width: 22, height: 22, alt: '' }}
+                            {%- else -%}
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                              </svg>
+                            {%- endif -%}
+                          </div>
+                          <span class="bundle-pdp-trust-icons__label">{{ block.settings.label_2 | escape }}</span>
+                        </div>
+                      {%- endif -%}
+                      {%- if block.settings.label_3 != blank -%}
+                        <div class="bundle-pdp-trust-icons__item">
+                          <div class="bundle-pdp-trust-icons__icon">
+                            {%- if block.settings.icon_3 != blank -%}
+                              {{ block.settings.icon_3 | image_url: width: 64 | image_tag: loading: 'lazy', width: 22, height: 22, alt: '' }}
+                            {%- else -%}
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                              </svg>
+                            {%- endif -%}
+                          </div>
+                          <span class="bundle-pdp-trust-icons__label">{{ block.settings.label_3 | escape }}</span>
+                        </div>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </div>
+                {%- when 'warranty_box' -%}
+                  {{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+                  <div class="bundle-pdp-warranty" {{ block.shopify_attributes }}>
+                    {%- if block.settings.heading != blank -%}
+                      <div class="bundle-pdp-warranty__heading">{{ block.settings.heading | escape }}</div>
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <p class="bundle-pdp-warranty__text">{{ block.settings.text | escape }}</p>
+                    {%- endif -%}
+                  </div>
                 {%- when 'text' -%}
                   <p
                     class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
@@ -800,6 +1772,242 @@
       "type": "trust_badges",
       "name": "Trust badges",
       "limit": 1
+    },
+    {
+      "type": "bundle_title",
+      "name": "Bundle title & rating",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "reviews_count",
+          "label": "Fallback reviews count",
+          "default": "2407",
+          "info": "Used if product.metafields.custom.product_reviews is empty"
+        },
+        {
+          "type": "text",
+          "id": "reviews_label",
+          "label": "Reviews label",
+          "default": "Reviews"
+        },
+        {
+          "type": "url",
+          "id": "reviews_link",
+          "label": "Reviews link (optional)"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Right badge text",
+          "default": "#1 Rated"
+        }
+      ]
+    },
+    {
+      "type": "kit_selector",
+      "name": "Kit selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step title",
+          "default": "1. Your kit."
+        },
+        {
+          "type": "text",
+          "id": "step_subtitle",
+          "label": "Step subtitle",
+          "default": "Which one is right for you?"
+        }
+      ]
+    },
+    {
+      "type": "free_gifts",
+      "name": "Free gifts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step title",
+          "default": "2. Free Gifts."
+        },
+        {
+          "type": "text",
+          "id": "step_subtitle",
+          "label": "Step subtitle",
+          "default": "Worth £60, in both kits."
+        },
+        {
+          "type": "text",
+          "id": "free_label",
+          "label": "Free label",
+          "default": "FREE"
+        }
+      ]
+    },
+    {
+      "type": "product_addons",
+      "name": "Product add-ons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step title",
+          "default": "3. Add Ons."
+        },
+        {
+          "type": "text",
+          "id": "step_subtitle",
+          "label": "Step subtitle"
+        },
+        {
+          "type": "text",
+          "id": "add_label",
+          "label": "Add button label",
+          "default": "+ ADD"
+        },
+        {
+          "type": "text",
+          "id": "added_label",
+          "label": "Added button label",
+          "default": "ADDED"
+        }
+      ]
+    },
+    {
+      "type": "bundle_buy_buttons",
+      "name": "Bundle add to cart",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "ADD TO CART"
+        },
+        {
+          "type": "text",
+          "id": "adding_label",
+          "label": "Adding label",
+          "default": "ADDING..."
+        }
+      ]
+    },
+    {
+      "type": "countdown_shipping",
+      "name": "Countdown & shipping",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "SUMMER SALE ENDS SOON"
+        },
+        {
+          "type": "number",
+          "id": "hours",
+          "label": "Hours",
+          "default": 3
+        },
+        {
+          "type": "number",
+          "id": "minutes",
+          "label": "Minutes",
+          "default": 4
+        },
+        {
+          "type": "number",
+          "id": "seconds",
+          "label": "Seconds",
+          "default": 8
+        },
+        {
+          "type": "text",
+          "id": "standard_shipping",
+          "label": "Standard shipping text",
+          "default": "Free standard shipping, arrives Mon 28 Sept to Fri 2 Oct"
+        },
+        {
+          "type": "text",
+          "id": "express_shipping",
+          "label": "Express shipping text",
+          "default": "Express, arrives Sat 26 Sept"
+        },
+        {
+          "type": "textarea",
+          "id": "refill_note",
+          "label": "Note below box",
+          "default": "Blades refill every 6 weeks for £19.99, so your shave stays sharp. Change or cancel anytime."
+        }
+      ]
+    },
+    {
+      "type": "trust_icons",
+      "name": "Trust icons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Uses product.metafields.custom.trust_icons if set; otherwise uses the 3 items below."
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Label 1",
+          "default": "Free shipping"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Label 2",
+          "default": "60 day risk free trial"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Label 3",
+          "default": "Secure checkout"
+        }
+      ]
+    },
+    {
+      "type": "warranty_box",
+      "name": "Warranty box",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Lifetime warranty"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Every TrimPod comes with a 1-year warranty, extended for life while your blade refill plan is active."
+        }
+      ]
     },
     {
       "type": "text",
