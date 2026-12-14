@@ -3,17 +3,22 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "bundle_title_bf": {
-          "type": "bundle_title",
+        "fiber_title_bf": {
+          "type": "fiber_title",
           "settings": {
+            "show_rating": true,
+            "fallback_rating": "4.8",
             "reviews_count": "225",
             "reviews_label": "verified reviews",
-            "reviews_link": "",
-            "badge_text": ""
+            "reviews_link": ""
           }
         },
         "description_bf": {
           "type": "description",
+          "settings": {}
+        },
+        "fiber_benefits_bf": {
+          "type": "fiber_benefits",
           "settings": {}
         },
         "inventory_bf": {
@@ -24,15 +29,26 @@
             "show_inventory_quantity": false
           }
         },
-        "kit_selector_bf": {
-          "type": "kit_selector",
+        "fiber_variants_bf": {
+          "type": "fiber_variants",
           "settings": {
-            "step_title": "Choose Quantity:",
-            "step_subtitle": ""
+            "heading": "Choose Quantity:",
+            "compare_suffix": "/bottle"
           }
         },
-        "bundle_buy_buttons_bf": {
-          "type": "bundle_buy_buttons",
+        "fiber_frequency_bf": {
+          "type": "fiber_frequency",
+          "settings": {
+            "heading": "Select Frequency:",
+            "sub_title": "Subscribe & Save",
+            "deliver_label": "Deliver every:",
+            "perk_1": "Free Shipping on 3+ Bottles",
+            "perk_2": "Skip or cancel anytime",
+            "onetime_title": "One-time purchase"
+          }
+        },
+        "fiber_buy_buttons_bf": {
+          "type": "fiber_buy_buttons",
           "settings": {
             "button_label": "ADD TO CART",
             "adding_label": "ADDING..."
@@ -48,11 +64,13 @@
         }
       },
       "block_order": [
-        "bundle_title_bf",
+        "fiber_title_bf",
         "description_bf",
+        "fiber_benefits_bf",
         "inventory_bf",
-        "kit_selector_bf",
-        "bundle_buy_buttons_bf",
+        "fiber_variants_bf",
+        "fiber_frequency_bf",
+        "fiber_buy_buttons_bf",
         "trust_icons_bf"
       ],
       "settings": {
@@ -61,7 +79,9 @@
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "gallery_layout": "dots_slider",
+        "gallery_layout": "fiber_slider",
+        "show_fiber_badge": true,
+        "fiber_badge_text": "Built for GLP-1 Support",
         "mobile_thumbnails": "hide",
         "media_position": "left",
         "image_zoom": "none",

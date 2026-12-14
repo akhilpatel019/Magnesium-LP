@@ -1,0 +1,183 @@
+{% comment %}
+  Renders a rounded Swiper media gallery with prev/next arrows, bottom pagination dots,
+  and an optional top-left badge pill for the Better Fiber PDP.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - variant_images: {Array} List of variant-attached image src strings
+{% endcomment %}
+
+{%- assign media_count = 0 -%}
+{%- for media in product.media -%}
+  {%- if section.settings.hide_variants and variant_images contains media.src -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- assign media_count = media_count | plus: 1 -%}
+{%- endfor -%}
+
+<div
+  id="FiberMediaGallery-{{ section.id }}"
+  class="fiber-pdp-gallery"
+  data-section-id="{{ section.id }}"
+  data-media-count="{{ media_count }}"
+>
+  {%- if section.settings.show_fiber_badge and section.settings.fiber_badge_text != blank -%}
+    <div class="fiber-pdp-gallery__badge">
+      <span class="fiber-pdp-gallery__badge-icon" aria-hidden="true">
+        {%- if section.settings.fiber_badge_icon != blank -%}
+          {{
+            section.settings.fiber_badge_icon
+            | image_url: width: 32
+            | image_tag: loading: 'eager', width: 14, height: 14, alt: ''
+          }}
+        {%- else -%}
+          {{- 'fiber-badge-check-icon.svg' | inline_asset_content -}}
+        {%- endif -%}
+      </span>
+      <span class="fiber-pdp-gallery__badge-text">{{ section.settings.fiber_badge_text | escape }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if media_count > 0 -%}
+    <div class="swiper fiber-pdp-gallery__swiper">
+      <div class="swiper-wrapper">
+        {%- assign is_first_slide = true -%}
+        {%- for media in product.media -%}
+          {%- if section.settings.hide_variants and variant_images contains media.src -%}
+            {%- continue -%}
+          {%- endif -%}
+          <div class="swiper-slide" data-media-id="{{ media.id }}">
+            <div class="fiber-pdp-gallery__media">
+              {%- case media.media_type -%}
+                {%- when 'video' -%}
+                  {{
+                    media
+                    | video_tag:
+                      image_size: '1200x',
+                      autoplay: false,
+                      loop: section.settings.enable_video_looping,
+                      controls: true,
+                      muted: true,
+                      class: 'fiber-pdp-gallery__video'
+                  }}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag: class: 'fiber-pdp-gallery__video' }}
+                {%- else -%}
+                  {%- assign img_loading = 'lazy' -%}
+                  {%- assign img_fetchpriority = 'auto' -%}
+                  {%- if is_first_slide -%}
+                    {%- assign img_loading = 'eager' -%}
+                    {%- assign img_fetchpriority = 'high' -%}
+                  {%- endif -%}
+                  {{
+                    media
+                    | image_url: width: 1400
+                    | image_tag:
+                      loading: img_loading,
+                      fetchpriority: img_fetchpriority,
+                      widths: '400, 600, 800, 1000, 1200, 1400',
+                      sizes: '(min-width: 990px) 50vw, 100vw',
+                      class: 'fiber-pdp-gallery__img',
+                      alt: media.alt | default: product.title | escape
+                  }}
+              {%- endcase -%}
+            </div>
+          </div>
+          {%- assign is_first_slide = false -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if media_count > 1 -%}
+      <button
+        type="button"
+        class="fiber-pdp-gallery__arrow fiber-pdp-gallery__arrow--prev"
+        aria-label="Previous slide"
+      >
+        {{- 'fiber-slider-control-left.svg' | inline_asset_content -}}
+      </button>
+      <button
+        type="button"
+        class="fiber-pdp-gallery__arrow fiber-pdp-gallery__arrow--next"
+        aria-label="Next slide"
+      >
+        {{- 'fiber-slider-control-right.svg' | inline_asset_content -}}
+      </button>
+      <div class="fiber-pdp-gallery__pagination swiper-pagination"></div>
+    {%- endif -%}
+  {%- else -%}
+    <div class="fiber-pdp-gallery__placeholder">
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+  (function () {
+    function initFiberGallery(root) {
+      if (!root || root.dataset.initialized === 'true') return;
+      var swiperEl = root.querySelector('.fiber-pdp-gallery__swiper');
+      if (!swiperEl) return;
+
+      var mediaCount = parseInt(root.dataset.mediaCount || '0', 10);
+      var paginationEl = root.querySelector('.fiber-pdp-gallery__pagination');
+      var prevEl = root.querySelector('.fiber-pdp-gallery__arrow--prev');
+      var nextEl = root.querySelector('.fiber-pdp-gallery__arrow--next');
+
+      window.nwWhenSwiperReady(function () {
+        if (root.dataset.initialized === 'true') return;
+        root.dataset.initialized = 'true';
+
+        var swiper = new Swiper(swiperEl, {
+          slidesPerView: 1,
+          spaceBetween: 0,
+          autoHeight: true,
+          loop: mediaCount > 1,
+          speed: 400,
+          navigation: prevEl && nextEl
+            ? {
+                prevEl: prevEl,
+                nextEl: nextEl,
+              }
+            : false,
+          pagination: paginationEl
+            ? {
+                el: paginationEl,
+                clickable: true,
+              }
+            : false,
+        });
+
+        root._fiberSwiper = swiper;
+      });
+    }
+
+    function bootFiberGallery() {
+      var galleryEl = document.getElementById('FiberMediaGallery-{{ section.id }}');
+      if (!galleryEl) return;
+      if (typeof window.nwWhenSwiperReady === 'function') {
+        initFiberGallery(galleryEl);
+      } else {
+        window.addEventListener('load', function () {
+          initFiberGallery(galleryEl);
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootFiberGallery);
+    } else {
+      bootFiberGallery();
+    }
+
+    document.addEventListener('shopify:section:load', function (event) {
+      if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+        var reloaded = document.getElementById('FiberMediaGallery-{{ section.id }}');
+        if (reloaded) {
+          reloaded.dataset.initialized = 'false';
+          initFiberGallery(reloaded);
+        }
+      }
+    });
+  })();
+</script>

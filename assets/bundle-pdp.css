@@ -221,6 +221,16 @@ product-component .page-width{
   font-family: var(--nw-pdp-font, inherit);
 }
 
+.product__info-container > [class^='bundle-pdp-'],
+.product__info-container > [class*=' bundle-pdp-'] {
+  margin: 12px 0;
+}
+
+.product__info-container > .bundle-pdp-title:first-child,
+.product__info-container > .bundle-pdp-title {
+  margin-top: 0;
+}
+
 .bundle-pdp-rating {
   display: flex;
   flex-wrap: wrap;

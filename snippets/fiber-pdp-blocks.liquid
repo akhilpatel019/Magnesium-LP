@@ -1,0 +1,764 @@
+{%- case block.type -%}
+  {%- when 'fiber_title' -%}
+    {%- assign rating_val = product.metafields.custom.product_rating.value.rating | default: block.settings.fallback_rating | default: 4.8 | plus: 0 -%}
+    {%- assign rating_scale = product.metafields.custom.product_rating.value.scale_max | default: 5 | plus: 0 -%}
+    {%- assign raw_reviews = product.metafields.custom.product_reviews.value | default: block.settings.reviews_count -%}
+    {%- assign reviews_int = raw_reviews | plus: 0 -%}
+    {%- if reviews_int >= 1000 -%}
+      {%- assign thousands = reviews_int | divided_by: 1000 -%}
+      {%- assign remainder = reviews_int | modulo: 1000 -%}
+      {%- assign rem_str = remainder | append: '' -%}
+      {%- if remainder < 10 -%}
+        {%- assign rem_str = '00' | append: remainder -%}
+      {%- elsif remainder < 100 -%}
+        {%- assign rem_str = '0' | append: remainder -%}
+      {%- endif -%}
+      {%- assign formatted_reviews = thousands | append: ',' | append: rem_str -%}
+    {%- else -%}
+      {%- assign formatted_reviews = raw_reviews -%}
+    {%- endif -%}
+
+    <div class="fiber-pdp-title" {{ block.shopify_attributes }}>
+      {%- if block.settings.show_rating -%}
+        <div class="fiber-pdp-rating">
+          <div class="fiber-pdp-rating__stars" aria-label="{{ rating_val }} out of {{ rating_scale }} stars">
+            {%- for i in (1..5) -%}
+              {%- assign star_threshold = i | minus: 0.5 -%}
+              <img
+                src="{{ 'fiber-pdp-star-icon.svg' | asset_url }}"
+                alt=""
+                width="18"
+                height="18"
+                class="fiber-pdp-rating__star{% if rating_val < star_threshold %} fiber-pdp-rating__star--empty{% endif %}"
+              >
+            {%- endfor -%}
+          </div>
+
+          <span class="fiber-pdp-rating__divider" aria-hidden="true">|</span>
+
+          <div class="fiber-pdp-rating__text">
+            <span class="fiber-pdp-rating__score">{{ rating_val }}/{{ rating_scale | round }}</span>
+            {%- if raw_reviews != blank -%}
+              <span class="fiber-pdp-rating__dash" aria-hidden="true">-</span>
+              {%- if block.settings.reviews_link != blank -%}
+                <a href="{{ block.settings.reviews_link }}" class="fiber-pdp-rating__reviews">
+                  {{ formatted_reviews }} {{ block.settings.reviews_label | default: 'verified reviews' | escape }}
+                </a>
+              {%- else -%}
+                <span class="fiber-pdp-rating__reviews">
+                  {{ formatted_reviews }} {{ block.settings.reviews_label | default: 'verified reviews' | escape }}
+                </span>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <h1 class="fiber-pdp-title__heading">{{ product.title | escape }}</h1>
+    </div>
+
+  {%- when 'fiber_benefits' -%}
+    {%- assign benefit_items = product.metafields.custom.trust_badges.value -%}
+    {%- if benefit_items != blank -%}
+      <ul class="fiber-pdp-benefits" {{ block.shopify_attributes }}>
+        {%- for item in benefit_items -%}
+          <li class="fiber-pdp-benefits__item">
+            <span class="fiber-pdp-benefits__icon" aria-hidden="true">
+              {%- if item.icon != blank -%}
+                {{
+                  item.icon
+                  | image_url: width: 48
+                  | image_tag:
+                    loading: 'lazy',
+                    width: 18,
+                    height: 18,
+                    alt: ''
+                }}
+              {%- else -%}
+                {{- 'fiber-badge-check-icon.svg' | inline_asset_content -}}
+              {%- endif -%}
+            </span>
+            {%- if item.title != blank -%}
+              <span class="fiber-pdp-benefits__text">{{ item.title | escape }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+  {%- when 'fiber_variants' -%}
+    {%- assign current_variant = product.selected_variant -%}
+    {%- if current_variant == blank -%}
+      {%- if product.variants.size > 1 and product.variants[1].available -%}
+        {%- assign current_variant = product.variants[1] -%}
+      {%- else -%}
+        {%- assign current_variant = product.selected_or_first_available_variant -%}
+      {%- endif -%}
+    {%- endif -%}
+    <div
+      id="FiberVariants-{{ section.id }}"
+      class="fiber-pdp-variants"
+      data-section-id="{{ section.id }}"
+      data-product-form-id="{{ product_form_id }}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if block.settings.heading != blank -%}
+        <div class="fiber-pdp-variants__heading">{{ block.settings.heading | escape }}</div>
+      {%- endif -%}
+
+      <div
+        class="fiber-pdp-variants__grid"
+        role="radiogroup"
+        aria-label="{{ block.settings.heading | default: 'Choose Quantity' | escape }}"
+      >
+        {%- for variant in product.variants -%}
+          {%- assign is_selected = false -%}
+          {%- if variant.id == current_variant.id -%}
+            {%- assign is_selected = true -%}
+          {%- endif -%}
+          {%- assign kit_badge = variant.metafields.custom.kit_badge.value -%}
+          {%- assign variant_img = variant.featured_image | default: product.featured_image -%}
+          {%- assign compare_price = variant.compare_at_price | default: 0 -%}
+          {%- assign savings = 0 -%}
+          {%- if compare_price > variant.price -%}
+            {%- assign savings = compare_price | minus: variant.price -%}
+          {%- endif -%}
+
+          <button
+            type="button"
+            class="fiber-pdp-variants__card{% if is_selected %} is-selected{% endif %}{% unless variant.available %} is-sold-out{% endunless %}"
+            role="radio"
+            aria-checked="{% if is_selected %}true{% else %}false{% endif %}"
+            data-variant-id="{{ variant.id }}"
+            data-variant-price="{{ variant.price }}"
+            data-variant-compare-price="{{ variant.compare_at_price | default: variant.price }}"
+            data-variant-available="{{ variant.available }}"
+            data-variant-title="{{ variant.title | escape }}"
+            {% unless variant.available %}disabled{% endunless %}
+          >
+            {%- if kit_badge != blank -%}
+              <span class="fiber-pdp-variants__badge{% if forloop.index == 2 %} fiber-pdp-variants__badge--solid{% endif %}">
+                {{ kit_badge | escape }}
+              </span>
+            {%- endif -%}
+
+            <span class="fiber-pdp-variants__title">{{ variant.title | escape }}</span>
+
+            <div class="fiber-pdp-variants__media">
+              {%- if variant_img != blank -%}
+                {{
+                  variant_img
+                  | image_url: width: 240
+                  | image_tag:
+                    loading: 'lazy',
+                    width: 84,
+                    height: 84,
+                    class: 'fiber-pdp-variants__img',
+                    alt: variant.title | escape
+                }}
+              {%- endif -%}
+            </div>
+
+            {%- if savings > 0 -%}
+              <span class="fiber-pdp-variants__save">SAVE {{ savings | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+
+            <span class="fiber-pdp-variants__price">{{ variant.price | money }}</span>
+
+            {%- if compare_price > variant.price -%}
+              <s class="fiber-pdp-variants__compare">
+                {{- compare_price | money -}}
+                {%- if block.settings.compare_suffix != blank -%}
+                  {{- block.settings.compare_suffix | escape -}}
+                {%- endif -%}
+              </s>
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        function initFiberVariants(root) {
+          if (!root || root.dataset.initialized === 'true') return;
+          root.dataset.initialized = 'true';
+
+          var cards = root.querySelectorAll('.fiber-pdp-variants__card');
+          var sectionId = root.dataset.sectionId;
+          var formId = root.dataset.productFormId;
+
+          function selectCard(card) {
+            if (!card || card.disabled) return;
+            cards.forEach(function (c) {
+              var active = c === card;
+              c.classList.toggle('is-selected', active);
+              c.setAttribute('aria-checked', active ? 'true' : 'false');
+            });
+
+            var variantId = card.dataset.variantId;
+            if (formId) {
+              var form = document.getElementById(formId);
+              if (form) {
+                var idInput = form.querySelector('input[name="id"]');
+                if (idInput) idInput.value = variantId;
+              }
+            }
+
+            document.dispatchEvent(
+              new CustomEvent('fiber:variant-changed', {
+                detail: {
+                  sectionId: sectionId,
+                  variantId: variantId,
+                  price: parseInt(card.dataset.variantPrice || '0', 10),
+                  comparePrice: parseInt(card.dataset.variantComparePrice || '0', 10),
+                  available: card.dataset.variantAvailable === 'true',
+                  title: card.dataset.variantTitle || '',
+                },
+              })
+            );
+          }
+
+          cards.forEach(function (card) {
+            card.addEventListener('click', function () {
+              selectCard(card);
+            });
+          });
+
+          var initialSelected = root.querySelector('.fiber-pdp-variants__card.is-selected');
+          if (initialSelected) {
+            selectCard(initialSelected);
+          }
+        }
+
+        var el = document.getElementById('FiberVariants-{{ section.id }}');
+        initFiberVariants(el);
+
+        document.addEventListener('shopify:section:load', function (event) {
+          if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+            var reloaded = document.getElementById('FiberVariants-{{ section.id }}');
+            if (reloaded) {
+              reloaded.dataset.initialized = 'false';
+              initFiberVariants(reloaded);
+            }
+          }
+        });
+      })();
+    </script>
+
+  {%- when 'fiber_frequency' -%}
+    {%- assign selling_plan_group = product.selling_plan_groups.first -%}
+    {%- if selling_plan_group != blank and selling_plan_group.selling_plans.size > 0 -%}
+      {%- assign current_variant = product.selected_variant -%}
+      {%- if current_variant == blank -%}
+        {%- if product.variants.size > 1 and product.variants[1].available -%}
+          {%- assign current_variant = product.variants[1] -%}
+        {%- else -%}
+          {%- assign current_variant = product.selected_or_first_available_variant -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- assign first_plan = selling_plan_group.selling_plans.first -%}
+      {%- assign initial_alloc = current_variant.selling_plan_allocations | where: 'selling_plan_id', first_plan.id | first -%}
+      {%- assign sub_price = initial_alloc.price | default: current_variant.price -%}
+      {%- assign base_compare = current_variant.compare_at_price | default: current_variant.price -%}
+      {%- assign save_pct = 0 -%}
+      {%- if base_compare > sub_price -%}
+        {%- assign diff = base_compare | minus: sub_price -%}
+        {%- assign save_pct = diff | times: 100.0 | divided_by: base_compare | round -%}
+      {%- endif -%}
+
+      <div
+        id="FiberFrequency-{{ section.id }}"
+        class="fiber-pdp-frequency"
+        data-section-id="{{ section.id }}"
+        data-product-form-id="{{ product_form_id }}"
+        data-money-format="{{ shop.money_format | escape }}"
+        data-initial-variant-id="{{ current_variant.id }}"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.heading != blank -%}
+          <div class="fiber-pdp-frequency__heading">{{ block.settings.heading | escape }}</div>
+        {%- endif -%}
+
+        <div
+          class="fiber-pdp-frequency__card fiber-pdp-frequency__card--sub is-selected"
+          data-purchase-type="subscription"
+          role="radio"
+          aria-checked="true"
+          tabindex="0"
+        >
+          {%- if save_pct > 0 -%}
+            <span class="fiber-pdp-frequency__save-badge">SAVE {{ save_pct }}%</span>
+          {%- else -%}
+            <span class="fiber-pdp-frequency__save-badge" style="display:none;"></span>
+          {%- endif -%}
+
+          <div class="fiber-pdp-frequency__header">
+            <div class="fiber-pdp-frequency__radio-wrap">
+              <span class="fiber-pdp-frequency__radio" aria-hidden="true"></span>
+              <span class="fiber-pdp-frequency__title">{{ block.settings.sub_title | default: 'Subscribe & Save' | escape }}</span>
+            </div>
+            <div class="fiber-pdp-frequency__prices">
+              <s class="fiber-pdp-frequency__compare" {% unless base_compare > sub_price %}style="display:none;"{% endunless %}>
+                {{ base_compare | money }}
+              </s>
+              <span class="fiber-pdp-frequency__price">{{ sub_price | money }}</span>
+            </div>
+          </div>
+
+          <div class="fiber-pdp-frequency__body">
+            <div class="fiber-pdp-frequency__divider"></div>
+            <div class="fiber-pdp-frequency__deliver-label">{{ block.settings.deliver_label | default: 'Deliver every:' | escape }}</div>
+
+            <div class="fiber-pdp-frequency__intervals" role="radiogroup" aria-label="{{ block.settings.deliver_label | default: 'Deliver every' | escape }}">
+              {%- for plan in selling_plan_group.selling_plans -%}
+                {%- assign plan_label = plan.options.first.value | default: plan.name -%}
+                {%- assign plan_label = plan_label | split: ',' | first | downcase | remove: 'deliver every ' | strip -%}
+                {%- if plan_label == 'month' or plan_label == '1 month' -%}
+                  {%- assign plan_label = '1 Month' -%}
+                {%- else -%}
+                  {%- assign plan_label = plan_label | replace: 'months', 'Months' | replace: 'month', 'Month' | replace: 'weeks', 'Weeks' | replace: 'week', 'Week' -%}
+                {%- endif -%}
+                <button
+                  type="button"
+                  class="fiber-pdp-frequency__interval{% if forloop.first %} is-selected{% endif %}"
+                  data-selling-plan-id="{{ plan.id }}"
+                  role="radio"
+                  aria-checked="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  {{ plan_label | escape }}
+                </button>
+              {%- endfor -%}
+            </div>
+
+            {%- if block.settings.perk_1 != blank or block.settings.perk_2 != blank -%}
+              <ul class="fiber-pdp-frequency__perks">
+                {%- if block.settings.perk_1 != blank -%}
+                  <li class="fiber-pdp-frequency__perk">
+                    <span class="fiber-pdp-frequency__perk-icon" aria-hidden="true">
+                      {{- 'fiber-badge-check-icon.svg' | inline_asset_content -}}
+                    </span>
+                    <span>{{ block.settings.perk_1 | escape }}</span>
+                  </li>
+                {%- endif -%}
+                {%- if block.settings.perk_2 != blank -%}
+                  <li class="fiber-pdp-frequency__perk">
+                    <span class="fiber-pdp-frequency__perk-icon" aria-hidden="true">
+                      {{- 'fiber-badge-check-icon.svg' | inline_asset_content -}}
+                    </span>
+                    <span>{{ block.settings.perk_2 | escape }}</span>
+                  </li>
+                {%- endif -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- unless product.requires_selling_plan -%}
+          <div
+            class="fiber-pdp-frequency__card fiber-pdp-frequency__card--onetime"
+            data-purchase-type="onetime"
+            role="radio"
+            aria-checked="false"
+            tabindex="0"
+          >
+            <div class="fiber-pdp-frequency__header">
+              <div class="fiber-pdp-frequency__radio-wrap">
+                <span class="fiber-pdp-frequency__radio" aria-hidden="true"></span>
+                <span class="fiber-pdp-frequency__title">{{ block.settings.onetime_title | default: 'One-time purchase' | escape }}</span>
+              </div>
+              <div class="fiber-pdp-frequency__prices">
+                <s class="fiber-pdp-frequency__compare" {% unless base_compare > current_variant.price %}style="display:none;"{% endunless %}>
+                  {{ base_compare | money }}
+                </s>
+                <span class="fiber-pdp-frequency__price">{{ current_variant.price | money }}</span>
+              </div>
+            </div>
+          </div>
+        {%- endunless -%}
+
+        <script type="application/json" class="fiber-pdp-frequency__data">
+          {
+            {%- for variant in product.variants -%}
+              "{{ variant.id }}": {
+                "price": {{ variant.price }},
+                "comparePrice": {{ variant.compare_at_price | default: variant.price }},
+                "allocations": {
+                  {%- for alloc in variant.selling_plan_allocations -%}
+                    "{{ alloc.selling_plan.id }}": {
+                      "price": {{ alloc.price }},
+                      "comparePrice": {{ alloc.compare_at_price | default: variant.price }}
+                    }{% unless forloop.last %},{% endunless %}
+                  {%- endfor -%}
+                }
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          }
+        </script>
+      </div>
+
+      <script>
+        (function () {
+          function formatCents(cents, moneyFormat) {
+            if (window.Shopify && typeof window.Shopify.formatMoney === 'function') {
+              return window.Shopify.formatMoney(cents, moneyFormat);
+            }
+            var amount = (cents / 100).toFixed(2);
+            return (moneyFormat || '${{amount}}').replace(/\{\{\s*amount(?:_no_decimals|_with_comma_separator)?\s*\}\}/, amount);
+          }
+
+          function initFiberFrequency(root) {
+            if (!root || root.dataset.initialized === 'true') return;
+            root.dataset.initialized = 'true';
+
+            var sectionId = root.dataset.sectionId;
+            var formId = root.dataset.productFormId;
+            var moneyFormat = root.dataset.moneyFormat || '${{amount}}';
+            var dataEl = root.querySelector('.fiber-pdp-frequency__data');
+            var variantMap = {};
+            try {
+              variantMap = JSON.parse(dataEl ? dataEl.textContent : '{}');
+            } catch (e) {
+              variantMap = {};
+            }
+
+            var subCard = root.querySelector('.fiber-pdp-frequency__card--sub');
+            var onetimeCard = root.querySelector('.fiber-pdp-frequency__card--onetime');
+            var intervalBtns = root.querySelectorAll('.fiber-pdp-frequency__interval');
+            var saveBadge = root.querySelector('.fiber-pdp-frequency__save-badge');
+
+            var state = {
+              variantId: root.dataset.initialVariantId || '',
+              isSubscription: true,
+              sellingPlanId: intervalBtns.length ? intervalBtns[0].dataset.sellingPlanId : '',
+            };
+
+            function syncFormAndEmit(activePrice, activeCompare) {
+              if (formId) {
+                var form = document.getElementById(formId);
+                if (form) {
+                  var spInput = form.querySelector('input[name="selling_plan"]');
+                  if (!spInput) {
+                    spInput = document.createElement('input');
+                    spInput.type = 'hidden';
+                    spInput.name = 'selling_plan';
+                    form.appendChild(spInput);
+                  }
+                  spInput.value = state.isSubscription ? state.sellingPlanId : '';
+                }
+              }
+
+              document.dispatchEvent(
+                new CustomEvent('fiber:frequency-changed', {
+                  detail: {
+                    sectionId: sectionId,
+                    variantId: state.variantId,
+                    isSubscription: state.isSubscription,
+                    sellingPlanId: state.isSubscription ? state.sellingPlanId : '',
+                    price: activePrice,
+                    comparePrice: activeCompare,
+                  },
+                })
+              );
+            }
+
+            function renderPrices() {
+              var vData = variantMap[state.variantId];
+              if (!vData) return;
+
+              var baseCompare = Math.max(vData.comparePrice || 0, vData.price || 0);
+              var alloc = vData.allocations && vData.allocations[state.sellingPlanId];
+              var subPrice = alloc ? alloc.price : vData.price;
+
+              if (subCard) {
+                var subPriceEl = subCard.querySelector('.fiber-pdp-frequency__price');
+                var subCompareEl = subCard.querySelector('.fiber-pdp-frequency__compare');
+                if (subPriceEl) subPriceEl.textContent = formatCents(subPrice, moneyFormat);
+                if (subCompareEl) {
+                  if (baseCompare > subPrice) {
+                    subCompareEl.textContent = formatCents(baseCompare, moneyFormat);
+                    subCompareEl.style.display = '';
+                  } else {
+                    subCompareEl.style.display = 'none';
+                  }
+                }
+                if (saveBadge) {
+                  if (baseCompare > subPrice) {
+                    var pct = Math.round(((baseCompare - subPrice) / baseCompare) * 100);
+                    saveBadge.textContent = 'SAVE ' + pct + '%';
+                    saveBadge.style.display = '';
+                  } else {
+                    saveBadge.style.display = 'none';
+                  }
+                }
+              }
+
+              if (onetimeCard) {
+                var otPriceEl = onetimeCard.querySelector('.fiber-pdp-frequency__price');
+                var otCompareEl = onetimeCard.querySelector('.fiber-pdp-frequency__compare');
+                if (otPriceEl) otPriceEl.textContent = formatCents(vData.price, moneyFormat);
+                if (otCompareEl) {
+                  if (baseCompare > vData.price) {
+                    otCompareEl.textContent = formatCents(baseCompare, moneyFormat);
+                    otCompareEl.style.display = '';
+                  } else {
+                    otCompareEl.style.display = 'none';
+                  }
+                }
+              }
+
+              var activePrice = state.isSubscription ? subPrice : vData.price;
+              syncFormAndEmit(activePrice, baseCompare);
+            }
+
+            function setPurchaseType(isSub) {
+              state.isSubscription = isSub;
+              if (subCard) {
+                subCard.classList.toggle('is-selected', isSub);
+                subCard.setAttribute('aria-checked', isSub ? 'true' : 'false');
+              }
+              if (onetimeCard) {
+                onetimeCard.classList.toggle('is-selected', !isSub);
+                onetimeCard.setAttribute('aria-checked', !isSub ? 'true' : 'false');
+              }
+              renderPrices();
+            }
+
+            if (subCard) {
+              subCard.addEventListener('click', function () {
+                if (!state.isSubscription) setPurchaseType(true);
+              });
+              subCard.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && e.target === subCard) {
+                  e.preventDefault();
+                  setPurchaseType(true);
+                }
+              });
+            }
+
+            if (onetimeCard) {
+              onetimeCard.addEventListener('click', function () {
+                setPurchaseType(false);
+              });
+              onetimeCard.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setPurchaseType(false);
+                }
+              });
+            }
+
+            intervalBtns.forEach(function (btn) {
+              btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                state.sellingPlanId = btn.dataset.sellingPlanId;
+                intervalBtns.forEach(function (b) {
+                  var active = b === btn;
+                  b.classList.toggle('is-selected', active);
+                  b.setAttribute('aria-checked', active ? 'true' : 'false');
+                });
+                if (!state.isSubscription) {
+                  setPurchaseType(true);
+                } else {
+                  renderPrices();
+                }
+              });
+            });
+
+            document.addEventListener('fiber:variant-changed', function (e) {
+              if (!e.detail || e.detail.sectionId !== sectionId) return;
+              state.variantId = String(e.detail.variantId);
+              renderPrices();
+            });
+
+            renderPrices();
+          }
+
+          var el = document.getElementById('FiberFrequency-{{ section.id }}');
+          initFiberFrequency(el);
+
+          document.addEventListener('shopify:section:load', function (event) {
+            if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+              var reloaded = document.getElementById('FiberFrequency-{{ section.id }}');
+              if (reloaded) {
+                reloaded.dataset.initialized = 'false';
+                initFiberFrequency(reloaded);
+              }
+            }
+          });
+        })();
+      </script>
+    {%- endif -%}
+
+  {%- when 'fiber_buy_buttons' -%}
+    {%- assign current_variant = product.selected_variant -%}
+    {%- if current_variant == blank -%}
+      {%- if product.variants.size > 1 and product.variants[1].available -%}
+        {%- assign current_variant = product.variants[1] -%}
+      {%- else -%}
+        {%- assign current_variant = product.selected_or_first_available_variant -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    <div
+      id="FiberBuyButtons-{{ section.id }}"
+      class="fiber-pdp-cta"
+      data-section-id="{{ section.id }}"
+      data-variant-id="{{ current_variant.id }}"
+      data-button-label="{{ block.settings.button_label | default: 'ADD TO CART' | escape }}"
+      data-adding-label="{{ block.settings.adding_label | default: 'ADDING...' | escape }}"
+      {{ block.shopify_attributes }}
+    >
+      <button
+        type="button"
+        class="fiber-pdp-cta__btn"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        <span class="fiber-pdp-cta__label">
+          {%- if current_variant.available -%}
+            {{ block.settings.button_label | default: 'ADD TO CART' | escape }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </span>
+      </button>
+      <div class="fiber-pdp-cta__error hidden" role="alert" data-fiber-cta-error></div>
+    </div>
+
+    <script>
+      (function () {
+        function initFiberBuyButtons(root) {
+          if (!root || root.dataset.initialized === 'true') return;
+          root.dataset.initialized = 'true';
+
+          var sectionId = root.dataset.sectionId;
+          var buttonLabel = root.dataset.buttonLabel || 'ADD TO CART';
+          var addingLabel = root.dataset.addingLabel || 'ADDING...';
+          var btn = root.querySelector('.fiber-pdp-cta__btn');
+          var labelEl = root.querySelector('.fiber-pdp-cta__label');
+          var errorEl = root.querySelector('[data-fiber-cta-error]');
+          var activeVariantId = root.dataset.variantId;
+          var activeSellingPlanId = '';
+
+          function readSelectionFromDom() {
+            var variantsRoot = document.getElementById('FiberVariants-' + sectionId);
+            if (variantsRoot) {
+              var selectedVariant = variantsRoot.querySelector('.fiber-pdp-variants__card.is-selected');
+              if (selectedVariant && selectedVariant.dataset.variantId) {
+                activeVariantId = selectedVariant.dataset.variantId;
+              }
+            }
+
+            var freqRoot = document.getElementById('FiberFrequency-' + sectionId);
+            if (freqRoot) {
+              var subSelected = freqRoot.querySelector('.fiber-pdp-frequency__card--sub.is-selected');
+              if (subSelected) {
+                var activeInterval = freqRoot.querySelector('.fiber-pdp-frequency__interval.is-selected');
+                activeSellingPlanId = activeInterval ? activeInterval.dataset.sellingPlanId : '';
+              } else {
+                activeSellingPlanId = '';
+              }
+            }
+          }
+
+          document.addEventListener('fiber:variant-changed', function (e) {
+            if (!e.detail || e.detail.sectionId !== sectionId) return;
+            activeVariantId = String(e.detail.variantId);
+            if (btn && labelEl) {
+              btn.disabled = !e.detail.available;
+              labelEl.textContent = e.detail.available ? buttonLabel : '{{ "products.product.sold_out" | t }}';
+            }
+          });
+
+          document.addEventListener('fiber:frequency-changed', function (e) {
+            if (!e.detail || e.detail.sectionId !== sectionId) return;
+            activeSellingPlanId = e.detail.isSubscription ? String(e.detail.sellingPlanId || '') : '';
+          });
+
+          if (btn) {
+            btn.addEventListener('click', function () {
+              if (btn.disabled || btn.classList.contains('is-loading')) return;
+
+              readSelectionFromDom();
+              if (!activeVariantId) return;
+
+              var item = { id: Number(activeVariantId), quantity: 1 };
+              if (activeSellingPlanId) {
+                item.selling_plan = Number(activeSellingPlanId);
+              }
+
+              if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+              }
+
+              btn.classList.add('is-loading');
+              btn.disabled = true;
+              if (labelEl) labelEl.textContent = addingLabel;
+
+              var cart =
+                document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+              var payload = { items: [item] };
+              if (cart && typeof cart.getSectionsToRender === 'function') {
+                payload.sections = cart.getSectionsToRender().map(function (s) {
+                  return s.id;
+                });
+                payload.sections_url = window.location.pathname;
+              }
+
+              var rootUrl = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+
+              fetch(rootUrl + 'cart/add.js', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                },
+                body: JSON.stringify(payload),
+              })
+                .then(function (res) {
+                  return res.json().then(function (data) {
+                    if (!res.ok) throw data;
+                    return data;
+                  });
+                })
+                .then(function (data) {
+                  if (cart && typeof cart.renderContents === 'function') {
+                    if (cart.classList.contains('is-empty')) {
+                      cart.classList.remove('is-empty');
+                    }
+                    cart.renderContents(data);
+                  } else {
+                    window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+                  }
+                })
+                .catch(function (err) {
+                  if (errorEl) {
+                    errorEl.textContent = (err && (err.description || err.message)) || 'Unable to add to cart.';
+                    errorEl.classList.remove('hidden');
+                  }
+                })
+                .finally(function () {
+                  btn.classList.remove('is-loading');
+                  btn.disabled = false;
+                  if (labelEl) labelEl.textContent = buttonLabel;
+                });
+            });
+          }
+        }
+
+        var el = document.getElementById('FiberBuyButtons-{{ section.id }}');
+        initFiberBuyButtons(el);
+
+        document.addEventListener('shopify:section:load', function (event) {
+          if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+            var reloaded = document.getElementById('FiberBuyButtons-{{ section.id }}');
+            if (reloaded) {
+              reloaded.dataset.initialized = 'false';
+              initFiberBuyButtons(reloaded);
+            }
+          }
+        });
+      })();
+    </script>
+{%- endcase -%}
