@@ -1,9 +1,18 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
-        "fiber_title_bf": {
+        "fiber_title_fUQxA3": {
           "type": "fiber_title",
           "settings": {
             "show_rating": true,
@@ -17,7 +26,7 @@
           "type": "description",
           "settings": {}
         },
-        "fiber_benefits_bf": {
+        "fiber_benefits_y36h7t": {
           "type": "fiber_benefits",
           "settings": {}
         },
@@ -29,14 +38,14 @@
             "show_inventory_quantity": false
           }
         },
-        "fiber_variants_bf": {
+        "fiber_variants_CKeQp8": {
           "type": "fiber_variants",
           "settings": {
             "heading": "Choose Quantity:",
             "compare_suffix": "/bottle"
           }
         },
-        "fiber_frequency_bf": {
+        "fiber_frequency_Cm7MnB": {
           "type": "fiber_frequency",
           "settings": {
             "heading": "Select Frequency:",
@@ -47,31 +56,22 @@
             "onetime_title": "One-time purchase"
           }
         },
-        "fiber_buy_buttons_bf": {
+        "fiber_buy_buttons_xx3NiT": {
           "type": "fiber_buy_buttons",
           "settings": {
             "button_label": "ADD TO CART",
             "adding_label": "ADDING..."
           }
-        },
-        "trust_icons_bf": {
-          "type": "trust_icons",
-          "settings": {
-            "label_1": "FDA Registered",
-            "label_2": "Third-Party Tested Twice",
-            "label_3": ""
-          }
         }
       },
       "block_order": [
-        "fiber_title_bf",
+        "fiber_title_fUQxA3",
         "description_bf",
-        "fiber_benefits_bf",
+        "fiber_benefits_y36h7t",
         "inventory_bf",
-        "fiber_variants_bf",
-        "fiber_frequency_bf",
-        "fiber_buy_buttons_bf",
-        "trust_icons_bf"
+        "fiber_variants_CKeQp8",
+        "fiber_frequency_Cm7MnB",
+        "fiber_buy_buttons_xx3NiT"
       ],
       "settings": {
         "enable_sticky_info": true,
