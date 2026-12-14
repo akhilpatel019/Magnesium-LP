@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "bundle_title_bf": {
+          "type": "bundle_title",
+          "settings": {
+            "reviews_count": "225",
+            "reviews_label": "verified reviews",
+            "reviews_link": "",
+            "badge_text": ""
+          }
+        },
+        "description_bf": {
+          "type": "description",
+          "settings": {}
+        },
+        "inventory_bf": {
+          "type": "inventory",
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 10,
+            "show_inventory_quantity": false
+          }
+        },
+        "kit_selector_bf": {
+          "type": "kit_selector",
+          "settings": {
+            "step_title": "Choose Quantity:",
+            "step_subtitle": ""
+          }
+        },
+        "bundle_buy_buttons_bf": {
+          "type": "bundle_buy_buttons",
+          "settings": {
+            "button_label": "ADD TO CART",
+            "adding_label": "ADDING..."
+          }
+        },
+        "trust_icons_bf": {
+          "type": "trust_icons",
+          "settings": {
+            "label_1": "FDA Registered",
+            "label_2": "Third-Party Tested Twice",
+            "label_3": ""
+          }
+        }
+      },
+      "block_order": [
+        "bundle_title_bf",
+        "description_bf",
+        "inventory_bf",
+        "kit_selector_bf",
+        "bundle_buy_buttons_bf",
+        "trust_icons_bf"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "dots_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "none",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
