@@ -62,6 +62,24 @@
             "button_label": "ADD TO CART",
             "adding_label": "ADDING..."
           }
+        },
+        "fiber_trust_icons_mJDWFm": {
+          "type": "fiber_trust_icons",
+          "settings": {
+            "icon_1": "shopify://shop_images/Frame_afe987ef-ae90-494d-a12c-e8b710081d3d.svg",
+            "label_1": "FDA Registered",
+            "icon_2": "shopify://shop_images/Frame_1_530da6a2-66c4-4acd-b23e-4da8d7ef25af.svg",
+            "label_2": "Third-Party Tested Twice",
+            "label_3": ""
+          }
+        },
+        "fiber_specifications_GXYM8G": {
+          "type": "fiber_specifications",
+          "settings": {
+            "show_bottom_note": true,
+            "bottom_icon": "shopify://shop_images/Check_icon_3fccb2b4-31aa-4089-9c3b-4852d428e254.svg",
+            "bottom_text": "100% Transparent Lab Tests Published"
+          }
         }
       },
       "block_order": [
@@ -71,7 +89,9 @@
         "inventory_bf",
         "fiber_variants_CKeQp8",
         "fiber_frequency_Cm7MnB",
-        "fiber_buy_buttons_xx3NiT"
+        "fiber_buy_buttons_xx3NiT",
+        "fiber_trust_icons_mJDWFm",
+        "fiber_specifications_GXYM8G"
       ],
       "settings": {
         "enable_sticky_info": true,

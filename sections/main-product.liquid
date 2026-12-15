@@ -37,7 +37,7 @@
   {%- else -%}
     {%- for block in section.blocks -%}
       {%- case block.type -%}
-        {%- when 'fiber_title', 'fiber_benefits', 'fiber_variants', 'fiber_frequency', 'fiber_buy_buttons' -%}
+        {%- when 'fiber_title', 'fiber_benefits', 'fiber_variants', 'fiber_frequency', 'fiber_buy_buttons', 'fiber_trust_icons', 'fiber_specifications' -%}
           {%- assign load_fiber_pdp_css = true -%}
           {%- break -%}
       {%- endcase -%}
@@ -137,7 +137,7 @@
                   {% render block %}
                 {%- when 'bundle_title', 'kit_selector', 'free_gifts', 'product_addons', 'bundle_buy_buttons', 'countdown_shipping', 'trust_icons', 'warranty_box' -%}
                   {% render 'bundle-pdp-blocks', block: block, product: product, section: section, product_form_id: product_form_id %}
-                {%- when 'fiber_title', 'fiber_benefits', 'fiber_variants', 'fiber_frequency', 'fiber_buy_buttons' -%}
+                {%- when 'fiber_title', 'fiber_benefits', 'fiber_variants', 'fiber_frequency', 'fiber_buy_buttons', 'fiber_trust_icons', 'fiber_specifications' -%}
                   {% render 'fiber-pdp-blocks', block: block, product: product, section: section, product_form_id: product_form_id %}
                 {%- when 'text' -%}
                   <p
@@ -971,6 +971,73 @@
           "id": "adding_label",
           "label": "Adding label",
           "default": "ADDING..."
+        }
+      ]
+    },
+    {
+      "type": "fiber_trust_icons",
+      "name": "Fiber trust icons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "Icon 1 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Label 1",
+          "default": "FDA Registered"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "Icon 2 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Label 2",
+          "default": "Third-Party Tested Twice"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "Icon 3 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Label 3 (optional)"
+        }
+      ]
+    },
+    {
+      "type": "fiber_specifications",
+      "name": "Fiber specifications",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Loads accordions from product.metafields.custom.product_specification_new."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_bottom_note",
+          "label": "Show bottom trust note",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "bottom_icon",
+          "label": "Bottom note icon (optional)"
+        },
+        {
+          "type": "text",
+          "id": "bottom_text",
+          "label": "Bottom note text",
+          "default": "100% Transparent Lab Tests Published"
         }
       ]
     },
