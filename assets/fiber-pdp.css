@@ -89,33 +89,34 @@
 }
 
 .fiber-pdp-gallery__arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform .2s ease,opacity .2s ease,background-color .2s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .fiber-pdp-gallery__arrow--prev {
   left: 14px;
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(4px);
+}
+
+.fiber-pdp-gallery__arrow--prev svg {
+  transform: rotate(180deg);
 }
 
 .fiber-pdp-gallery__arrow--next {
   right: 14px;
-  background-color: #ffffff;
-  border: 1.5px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 
 .fiber-pdp-gallery__arrow:hover {
